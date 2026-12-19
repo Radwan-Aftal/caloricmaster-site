@@ -280,16 +280,18 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
   /* the section grows with what it holds: the frame is tall enough for the part of the screen a press changes */
   .demo > .demo__copy, .demo__stage { flex: none; }
   .demo__stage { row-gap: var(--s-4); }
-  .demo__stage > .demo__frame { flex: none; height: 420px; align-items: flex-start; padding: 16px 0 0; margin-inline: calc(var(--gut) * -1); }
+  .demo__stage > .demo__frame { flex: none; height: 420px; align-items: flex-start; padding: 24px 0 0; margin-inline: calc(var(--gut) * -1); }
   .demo__frame .d3 { zoom: .88; }
-  .demo__btns > .btn { padding-inline: 12px; }
   .demo__btns { max-width: none; }
+  /* the food buttons take the width their words need, two to a row, so the longest never runs into its edge */
+  .demo__btns:not(.demo__btns--set) { display: flex; flex-wrap: wrap; }
+  .demo__btns:not(.demo__btns--set) > .btn { flex: 1 1 auto; width: auto; padding-inline: 20px; }
   .demo__btns--set { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-4); }
   .demo__reset { margin-top: var(--s-2); }
   #caloricmaster .demo__frame .cm-tabs { display: none; }        /* under the frame's foot here */
-  /* WorkoutMaster keeps its two screens: the frame takes what they leave and shows the whole phone */
+  /* WorkoutMaster shows the whole phone, 24px of red above and below it */
   #workoutmaster .demo__stage { flex: 1 1 auto; }
-  #workoutmaster .demo__stage > .demo__frame { flex: 1 1 auto; height: auto; min-height: 560px; align-items: safe center; padding: 24px 0; }
+  #workoutmaster .demo__stage > .demo__frame { flex: 1 1 auto; height: auto; min-height: 0; align-items: safe center; padding: 24px 0; }
   .demo__copy .section-head p + p { margin-top: var(--s-5); }
 }
 
@@ -315,7 +317,7 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 /* the answers run down to the section's foot: what the screen leaves goes between them, not under the last */
 #questions > .wrap { grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s-6); }
 #questions .faq { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
-@media (max-width: 639px) { #questions > .wrap { grid-template-rows: none; } #questions .faq { display: block; } }
+@media (max-width: 639px) { #questions > .wrap { grid-template-rows: none; row-gap: var(--head-gap); } #questions .section-head { margin-bottom: 0; } #questions .faq { display: block; } }
 
 /* pinned-chapters at rest (reduced motion, a tablet, a phone, no script): the section keeps whole screens, and each
    step's window stands in a frame as tall as its row. Live it is the kit's two screens. */
@@ -408,11 +410,10 @@ html[data-buttons="pill"] .ground-brand .btn--secondary:hover { background: rgb(
 .ground-brand :focus-visible { outline-color: #fff; }
 /* each demo phone on a red disc; the feature windows in a red light */
 .demo__frame.frame { background: radial-gradient(circle closest-side at 50% 50%, #c8323b 99.4%, rgb(192 39 45 / 0) 100%); }
-/* a phone's screen is too narrow for a disc to show beside the phone: there each demo phone stands on a red band
-   that crosses the screen (CaloricMaster's phone rises out of its band and is cut at the band's foot) */
+/* a phone's screen is too narrow for a disc to show beside the phone: there each demo phone stands in a red band
+   that crosses the screen, its top 24px inside (CaloricMaster's is cut at the band's foot) */
 @media (max-width: 639px) {
-  #caloricmaster .demo__frame.frame { background: linear-gradient(rgb(200 50 59 / 0) 44px, #c8323b 44px); }
-  #workoutmaster .demo__frame.frame { background: linear-gradient(rgb(200 50 59 / 0) 6%, #c8323b 6% 94%, rgb(200 50 59 / 0) 94%); }
+  .demo__frame.frame { background: #c8323b; }
 }
 /* the red disc stands behind the feature windows where they share one tall frame (the live, pinned version);
    in the stacked version each window's row is too short to hold a disc whole */
@@ -499,3 +500,14 @@ html { color-scheme: dark; scrollbar-color: #5a5a5a #0a0a0a; }
    the section being read is marked in the list (privacy/index.html sets aria-current) */
 @media (min-width: 1024px) { .doc__toc a { min-height: 34px; } }
 .doc__toc a[aria-current="true"] { color: var(--ink); text-decoration-color: var(--p-accent); }
+
+/* phones, where most visitors are: every section is as tall as what it holds and opens and closes on the
+   same space. The kit's whole-screen sections (and the features' two screens) left 140-250px of empty
+   ground under most sections and spread the feature steps apart. Desktop and tablet keep their screens. */
+@media (max-width: 639px) {
+  main > :is(section, .section):not(.hero, .section--hero) { min-height: 0; padding-top: 64px; padding-bottom: 64px; }
+  footer.closing { min-height: 0; padding-top: 64px; }
+  main > #features[data-moment]:not(.is-live) { height: auto; min-height: 0; }
+  #features:not(.is-live) .mo-pc__steps { grid-auto-rows: auto; }
+  #features:not(.is-live) .mo-pc__visual.mo-pc__visual--lit { height: auto; }
+}
