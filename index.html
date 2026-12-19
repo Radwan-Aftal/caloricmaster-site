@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CaloricMaster and WorkoutMaster: calorie and workout tracking for Android</title>
+<meta name="description" content="CaloricMaster tracks calories and macros and WorkoutMaster logs workouts set by set. Two Android apps by one independent developer; what you log is stored on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CaloricMaster and WorkoutMaster: calorie and workout tracking for Android">
+<meta property="og:description" content="A calorie and macro tracker and a workout log for Android. What you log is stored on your phone.">
+<meta property="og:image" content="https://caloricmaster.com/share.jpg">
+<meta property="og:url" content="https://caloricmaster.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://caloricmaster.com/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<!-- the two apps' own fonts, served from this site: no request leaves its own files -->
+<link rel="preload" href="fonts/josefin_sans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/archivo_regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- the palette: the apps' red on black; the type: the apps' own Josefin Sans and Archivo -->
+<style>
+@font-face { font-family: "Josefin Sans"; src: url("fonts/josefin_sans.ttf") format("truetype"); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo_regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo_medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo_bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo_extrabold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+:root {
+  --p-bg: #0a0a0a; --p-surface: #121212; --p-ink: #f2f2f2; --p-muted: #b8b8b8;
+  --p-accent: #c8323b; --p-accent-ink: #ffffff; --p-action: #c8323b; --p-action-ink: #ffffff;
+  --p-inv-bg: #fafafa; --p-inv-surface: #ededed; --p-inv-ink: #141414; --p-inv-muted: #575757;
+  --p-inv-accent: #c8323b; --p-inv-accent-ink: #ffffff; --p-inv-action: #c8323b; --p-inv-action-ink: #ffffff;
+  --font-display: "Josefin Sans", system-ui, sans-serif;
+  --font-text: "Archivo", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.03em;
+  --ly-scale: 1;
+}
+</style>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- caloricmaster.com home page, built with the taste-skill design kit (assets/, MIT licence in assets/LICENSE.txt).
+     The first screen and the data statement stand on the apps' red; the phones are 3D objects (a drag turns them,
+     and the hero's shows WorkoutMaster on its back); the two demos are in site.js. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><svg class="logo" viewBox="28 28 52 52" aria-hidden="true"><rect x="28" y="28" width="52" height="52" fill="#000"/><g stroke="#6e6e6e" stroke-width=".3" stroke-linejoin="round"><path fill="#f2c14e" d="M47.87,32.45 L51.47,34.3 L53.87,30.39 L56.27,34.3 L59.87,32.45 L59.87,37.25 L47.87,37.25 Z"/><path fill="#e8232f" d="M76.61,44.71 L70.84,54.94 L70.59,55.23 L55.28,66.54 L59.28,59.03 Z"/><path fill="#fff" d="M69.35,67.5 A20.37,20.37 0 1 1 69.53,47.29 L62.27,51.35 A12.05,12.05 0 1 0 62.17,63.31 Z"/></g></svg><span class="nav__name">CaloricMaster</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#caloricmaster">Calories</a></div>
+      <div class="nav__item"><a class="nav__link" href="#workoutmaster">Workouts</a></div>
+      <div class="nav__item"><a class="nav__link" href="#data">Your data</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#caloricmaster">See CaloricMaster</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: the dealt split. The picture is the phone itself, a 3D object on the red ground; the
+       two-way control flips it between CaloricMaster (front) and WorkoutMaster (back). On a click only. -->
+  <section class="hero hero--split ground-brand" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>In development. Not yet on Google Play.</p>
+        <h1 id="hero-h">Track every calorie. <em>Log every set.</em></h1>
+        <p class="hero__lead">CaloricMaster logs food by barcode, search, photo or quick entry. WorkoutMaster logs every set from a database of 876 exercises. What you log is stored on your phone.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#caloricmaster">See CaloricMaster</a><a class="btn btn--secondary" href="#workoutmaster">See WorkoutMaster</a></div>
+      </div>
+      <div class="hero__media frame span-6 start-7 flip" data-flip data-side="front">
+        <div class="tabs flip__tabs" role="tablist" aria-label="App on the phone">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-flip-to="front">CaloricMaster</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-flip-to="back">WorkoutMaster</button>
+        </div>
+        <div class="flip__scene">
+          <div class="flip__tilt"><div class="flip__body">
+            <!-- front: CaloricMaster, the Dashboard -->
+            <div class="device ui ui-phone flip__face flip__face--front cm" role="img" aria-label="CaloricMaster on its Dashboard: 1,640 of 2,300 kcal eaten, 660 left, with protein, carbs and fat against their targets, the week, expenditure and weight trend">
+              <div class="device__screen">
+                <div class="cm-head">
+                  <p class="cm-head__date" data-today>Friday 18 December</p>
+                  <p class="cm-head__tab">Dashboard</p>
+                  <p class="cm-head__nav"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span>Today</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></p>
+                </div>
+                <div class="cm-card cm-sum">
+                  <div class="cm-sum__top"><span class="cm-sum__kcal">1,640</span><span class="cm-sum__of">/ 2,300 kcal</span><span class="cm-sum__left">660 kcal left</span></div>
+                  <div class="cm-bar" style="--c: #4a90e2; --f: .57"><i></i></div>
+                  <div class="cm-macro"><span class="cm-dot" style="--c: #e76f51">P</span><span>Protein</span><span class="cm-macro__amt">112 / 150 g</span><span class="cm-macro__left">38 g left</span></div>
+                  <div class="cm-bar cm-bar--sm" style="--c: #e76f51; --f: .6"><i></i></div>
+                  <div class="cm-macro"><span class="cm-dot" style="--c: #2a9d8f">C</span><span>Carbs</span><span class="cm-macro__amt">185 / 250 g</span><span class="cm-macro__left">65 g left</span></div>
+                  <div class="cm-bar cm-bar--sm" style="--c: #2a9d8f; --f: .59"><i></i></div>
+                  <div class="cm-macro"><span class="cm-dot" style="--c: #e9c46a">F</span><span>Fat</span><span class="cm-macro__amt">50 / 70 g</span><span class="cm-macro__left">20 g left</span></div>
+                  <div class="cm-bar cm-bar--sm" style="--c: #e9c46a; --f: .57"><i></i></div>
+                  <p class="cm-sum__foot">4 entries</p>
+                </div>
+                <p class="cm-label">This week</p>
+                <div class="cm-card cm-week">
+                  <span style="--v: .87"><i></i>S</span><span style="--v: .97"><i></i>S</span><span style="--v: .9"><i></i>M</span><span style="--v: .84"><i></i>T</span><span style="--v: .92"><i></i>W</span><span style="--v: .88"><i></i>T</span><span class="is-today" style="--v: .66"><i></i>F</span>
+                </div>
+                <p class="cm-label">Insights and analytics</p>
+                <div class="cm-pair">
+                  <div class="cm-card cm-ins"><p>Expenditure</p><p class="cm-ins__v">2,410 <small>kcal</small></p><svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 16 18 33 19 50 14 66 15 83 10 100 9" stroke="#4a90e2"/></svg></div>
+                  <div class="cm-card cm-ins"><p>Weight trend</p><p class="cm-ins__v">78.4 <small>kg</small></p><svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 16 9 33 10 50 14 66 15 83 19 100 21" stroke="#e5484d"/></svg></div>
+                </div>
+                <div class="cm-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg><span>Search food</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4v8M5 4v8M7.5 4v8M10 4v8M13 4v8"/></svg></div>
+                <div class="cm-tabs"><span class="is-on">Dashboard</span><span>Food Log</span><span class="cm-tabs__add" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span><span>Strategy</span><span>More</span></div>
+              </div>
+            </div>
+            <!-- back: WorkoutMaster, the next session -->
+            <div class="device ui ui-phone flip__face flip__face--back wm" role="img" aria-hidden="true" aria-label="WorkoutMaster on its next session: Upper body, 6 exercises, 17 sets, about 1 hour 5 minutes, with Bench Press at 60 kg and Lat Pulldown at 100 lb">
+              <div class="device__screen">
+                <div class="wm-head">
+                  <p class="wm-head__kick">Next session</p>
+                  <p class="wm-head__name">Upper body</p>
+                  <p class="wm-head__sub">Strength programme · day 1 of 6</p>
+                </div>
+                <div class="wm-card wm-next">
+                  <div class="wm-stats"><p><b>6</b>exercises</p><p><b>17</b>sets</p><p><b>1 h 05</b>estimated</p></div>
+                  <p class="wm-chips"><span>Chest 6</span><span>Back 5.5</span><span>Shoulders 3.5</span><span>Triceps 3</span></p>
+                  <p class="wm-start">Start Upper body</p>
+                  <p class="wm-alt"><span>Empty workout</span><span>On a past date</span></p>
+                </div>
+                <div class="wm-card wm-ex"><p class="wm-ex__n">Bench Press</p><p class="wm-ex__l">60 kg</p><p class="wm-ex__s">5-7 @2 · 5-7 @1 · rest 180 s</p></div>
+                <div class="wm-card wm-ex"><p class="wm-ex__n">Lat Pulldown</p><p class="wm-ex__l">100 lb</p><p class="wm-ex__s">10-12 @2 · 10-12 @1 · rest 90 s</p></div>
+                <div class="wm-card wm-ex"><p class="wm-ex__n">Overhead Press</p><p class="wm-ex__l">35 kg</p><p class="wm-ex__s">5-7 @2 · 5-7 @1 · rest 120 s</p></div>
+                <div class="wm-tabs"><span class="is-on">Today</span><span>History</span><span>Programme</span><span>More</span></div>
+              </div>
+            </div>
+            
+          </div></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- CALORICMASTER: the demo the visitor operates. The buttons log a food; the phone shows the Food Log. -->
+  <section class="section" id="caloricmaster" style="--h: 1; --hm: 1" aria-labelledby="cm-h">
+    <div class="wrap grid demo" data-demo="day">
+      <div class="demo__copy">
+        <div class="section-head">
+          <h2 id="cm-h"><svg class="logo logo--h" viewBox="28 28 52 52" aria-hidden="true"><rect x="28" y="28" width="52" height="52" fill="#000"/><g stroke="#6e6e6e" stroke-width=".3" stroke-linejoin="round"><path fill="#f2c14e" d="M47.87,32.45 L51.47,34.3 L53.87,30.39 L56.27,34.3 L59.87,32.45 L59.87,37.25 L47.87,37.25 Z"/><path fill="#e8232f" d="M76.61,44.71 L70.84,54.94 L70.59,55.23 L55.28,66.54 L59.28,59.03 Z"/><path fill="#fff" d="M69.35,67.5 A20.37,20.37 0 1 1 69.53,47.29 L62.27,51.35 A12.05,12.05 0 1 0 62.17,63.31 Z"/></g></svg>Log a day in CaloricMaster</h2>
+          <p>Add a food and the food log counts it against the day's targets.</p>
+        </div>
+      </div>
+      <div class="demo__stage group">
+      <div class="demo__ctl">
+        <div class="demo__btns" role="group" aria-label="Foods to log">
+          <button class="btn btn--secondary" type="button" data-food="oats">Add oats</button>
+          <button class="btn btn--secondary" type="button" data-food="chicken">Add chicken and rice</button>
+          <button class="btn btn--secondary" type="button" data-food="salmon">Add salmon</button>
+          <button class="btn btn--secondary" type="button" data-food="eggs">Add eggs on toast</button>
+        </div>
+        <p class="demo__reset"><button class="link link--plain" type="button" data-day-reset>Reset the day</button><span class="demo__note" data-day-note hidden>The demo day holds 12 entries.</span></p>
+        <p class="sr-only" role="status" data-day-say></p>
+      </div>
+      <div class="frame frame--lit demo__frame fill" role="img" aria-label="A phone with CaloricMaster on its Food Log: the day's calories, protein, carbs and fat against their targets, and the foods logged">
+        <div class="device ui ui-phone cm">
+          <div class="device__screen">
+            <div class="cm-head">
+              <p class="cm-head__date" data-today>Friday 18 December</p>
+              <p class="cm-head__tab">Food Log</p>
+            </div>
+            <div class="cm-card cm-sum">
+              <div class="cm-sum__top"><span class="cm-sum__kcal" data-day-kcal>560</span><span class="cm-sum__of">/ 2,300 kcal</span><span class="cm-sum__left" data-day-left>1,740 kcal left</span></div>
+              <div class="cm-bar" style="--c: #4a90e2; --f: .19" data-day-bar="kcal"><i></i><b></b></div>
+              <div class="cm-macro"><span class="cm-dot" style="--c: #e76f51">P</span><span>Protein</span><span class="cm-macro__amt" data-day-amt="p">34 / 150 g</span><span class="cm-macro__left" data-day-rest="p">116 g left</span></div>
+              <div class="cm-bar cm-bar--sm" style="--c: #e76f51; --f: .18" data-day-bar="p"><i></i><b></b></div>
+              <div class="cm-macro"><span class="cm-dot" style="--c: #2a9d8f">C</span><span>Carbs</span><span class="cm-macro__amt" data-day-amt="c">76 / 250 g</span><span class="cm-macro__left" data-day-rest="c">174 g left</span></div>
+              <div class="cm-bar cm-bar--sm" style="--c: #2a9d8f; --f: .24" data-day-bar="c"><i></i><b></b></div>
+              <div class="cm-macro"><span class="cm-dot" style="--c: #e9c46a">F</span><span>Fat</span><span class="cm-macro__amt" data-day-amt="f">13 / 70 g</span><span class="cm-macro__left" data-day-rest="f">57 g left</span></div>
+              <div class="cm-bar cm-bar--sm" style="--c: #e9c46a; --f: .15" data-day-bar="f"><i></i><b></b></div>
+              <p class="cm-sum__foot" data-day-count>2 entries</p>
+            </div>
+            <p class="cm-label">Logged today</p>
+            <ol class="cm-log" data-day-log>
+              <li><span>Greek yoghurt</span><b>150 kcal</b><small>P 20 · C 8 · F 4</small></li>
+              <li><span>Oats with banana</span><b>410 kcal</b><small>P 14 · C 68 · F 9</small></li>
+            </ol>
+            <div class="cm-tabs"><span>Dashboard</span><span class="is-on">Food Log</span><span class="cm-tabs__add" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span><span>Strategy</span><span>More</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES: pinned-chapters (references/moments.md), copied from assets/moments/_demo/in-page-service.html:
+       three steps, each with its own part of the app's screen as a drawn window on the lit ground -->
+  <section class="section" id="features" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="features-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="features-h">CaloricMaster features</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Log a food fast</h3>
+            <p>Scan a barcode, search, describe or photograph a meal, quick add, or pick from your library.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="shot shot--wide ui ui-shot cm" role="img" aria-label="CaloricMaster's add sheet, What are you logging, with Quick add, Scan barcode, Nutrition label, Describe meal, Log weight and Search food">
+                <p class="shot__title">What are you logging?</p>
+                <ul class="shot__rows">
+                  <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span><b>Quick add</b>Calories and macros</span></li>
+                  <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4v8M5 4v8M7.5 4v8M10 4v8M13 4v8"/></svg><span><b>Scan barcode</b>Read a packet's barcode</span></li>
+                  <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11H4zM6 5.5h4M6 8h4M6 10.5h2.5"/></svg><span><b>Nutrition label</b>Photograph the table</span></li>
+                  <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10v6H7l-3 2.5V10H3z"/></svg><span><b>Describe meal</b>Write it, or photograph it</span></li>
+                  <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 12.5h10M8 3.5v5M5.5 6 8 3.5 10.5 6"/></svg><span><b>Log weight</b>A scale reading for today</span></li>
+                  <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg><span><b>Search food</b>Find it in the catalogue</span></li>
+                </ul>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Calorie expenditure and weight trend</h3>
+            <p>The Strategy tab holds your targets. Weight trend and estimated expenditure are charted beside them, with a weekly check-in.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="shot shot--pair ui ui-shot cm" role="img" aria-label="CaloricMaster's insight cards: expenditure 2,410 kcal and weight trend 78.4 kg, each with its line over seven days">
+                <div class="cm-card cm-ins cm-ins--lg"><p>Expenditure</p><p class="cm-ins__v">2,410 <small>kcal</small></p><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 16 27 33 28 50 20 66 22 83 13 100 11" stroke="#4a90e2"/></svg><p class="cm-ins__c">12 to 18 Dec · 7 of 7 days estimated</p></div>
+                <div class="cm-card cm-ins cm-ins--lg"><p>Weight trend</p><p class="cm-ins__v">78.4 <small>kg</small></p><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 16 12 33 13 50 19 66 21 83 27 100 30" stroke="#e5484d"/></svg><p class="cm-ins__c">12 to 18 Dec · 7 of 7 days smoothed</p></div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Steps and sleep from Health Connect</h3>
+            <p>CaloricMaster reads steps, sleep and the other readings you allow, such as heart rate and workouts, from Health Connect. It is read-only: nothing is written back.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="shot ui ui-shot cm" role="img" aria-label="CaloricMaster's Activity and Recovery card: 8,412 of 10,000 steps and 7 hours 12 minutes of sleep">
+                <p class="shot__title">Activity &amp; Recovery</p>
+                <div class="cm-health">
+                  <div><p class="cm-ins__v">8,412</p><p class="cm-ins__c">of 10,000 steps</p><div class="cm-bar" style="--c: #f2f2f2; --f: .67"><i></i></div></div>
+                  <div><p class="cm-ins__v">7 h 12 min</p><p class="cm-ins__c">Sleep</p><div class="cm-bar" style="--c: #f2f2f2; --f: .72"><i></i></div></div>
+                </div>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- WORKOUTMASTER: the second chapter, and its demo. Each load keeps its own unit; nothing is converted. -->
+  <section class="section" id="workoutmaster" style="--h: 1; --hm: 2" aria-labelledby="wm-h">
+    <div class="wrap grid demo" data-demo="set">
+      <div class="demo__copy">
+        <div class="section-head">
+          <h2 id="wm-h"><svg class="logo logo--h" viewBox="28 28 52 52" aria-hidden="true"><rect x="28" y="28" width="52" height="52" fill="#000"/><g stroke="#6e6e6e" stroke-width=".3" stroke-linejoin="round"><path fill="#fff" d="M34.79,46.39 L43.20,46.39 L46.31,57.44 L50.34,46.39 L57.66,46.39 L61.69,57.44 L64.80,46.39 L73.21,46.39 L73.21,51.83 L70.57,51.83 L65.81,68.75 L58.51,68.75 L54.00,56.41 L49.49,68.75 L42.19,68.75 L37.43,51.83 L34.79,51.83 Z"/><path fill="#e8232f" d="M29.69,39.25 L34.79,39.25 L34.79,58.97 L29.69,58.97 Z"/><path fill="#e8232f" d="M73.21,39.25 L78.31,39.25 L78.31,58.97 L73.21,58.97 Z"/><path fill="#f2c14e" d="M48.29,41.65 L51.72,43.41 L54.00,39.69 L56.28,43.41 L59.71,41.65 L59.71,46.22 L48.29,46.22 Z"/></g></svg>WorkoutMaster logs every set you lift</h2>
+          <p>Build programmes from a database of 876 exercises. Log each set in the unit printed on the equipment, pounds or kilograms, with a rest timer that alerts when the phone is locked.</p>
+          <p>A pound machine reads 45&nbsp;lb, not 20.412&nbsp;kg.</p>
+        </div>
+      </div>
+      <div class="demo__stage group">
+      <div class="demo__ctl">
+        <p class="t-label demo__label" id="wm-eq">Equipment</p>
+        <div class="tabs" role="tablist" aria-labelledby="wm-eq">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-eq="barbell">Barbell, in kg</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-eq="cable">Cable stack, in lb</button>
+        </div>
+        <div class="demo__btns demo__btns--set" role="group" aria-label="Log a set">
+          <button class="btn btn--secondary" type="button" data-set-step="-1">Lower by 2.5 kg</button>
+          <button class="btn btn--secondary" type="button" data-set-step="1">Raise by 2.5 kg</button>
+          <button class="btn btn--primary" type="button" data-set-finish>Finish set</button>
+        </div>
+        <p class="demo__reset"><button class="link link--plain" type="button" data-set-skip hidden>Skip the rest</button></p>
+        <p class="sr-only" role="status" data-set-say></p>
+      </div>
+      <div class="frame frame--lit demo__frame fill" role="img" aria-label="A phone with WorkoutMaster logging a set: the exercise, the sets done, the load in the equipment's own unit and the rest timer">
+        <div class="device ui ui-phone wm">
+          <div class="device__screen">
+            <div class="wm-bar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg><span>Upper body</span><span class="wm-bar__fin">Finish</span></div>
+            <div class="wm-card wm-set">
+              <p class="wm-ex__n" data-set-name>Bench Press</p>
+              <p class="wm-ex__s" data-set-plan>Barbell · 3 sets of 6 to 8 · rest 150 s</p>
+              <ol class="wm-done" data-set-done>
+                <li><span>1</span><b>60 kg × 8</b><i></i></li>
+              </ol>
+              <p class="wm-set__lab" data-set-lab>Load, set 2</p>
+              <div class="wm-load">
+                <span class="wm-step" data-set-key="-1"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+                <p class="wm-read"><span class="wm-flap" data-set-load></span><span class="wm-read__u" data-set-unit>kg</span></p>
+                <span class="wm-step" data-set-key="1"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span>
+              </div>
+              <p class="wm-set__hint" data-set-hint>Steps of 2.5 kg</p>
+              <p class="wm-go" data-set-key="go">Finish set</p>
+            </div>
+            <div class="wm-card wm-rest" data-set-rest data-state="idle">
+              <div class="wm-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path class="wm-ring__arc" d="M32 5a27 27 0 1 1 0 54 27 27 0 1 1 0-54" pathLength="100"/></svg><span data-set-time>0:05</span></div>
+              <div class="wm-rest__txt"><p class="wm-rest__lab" data-set-restlab>Rest timer</p><p class="wm-ex__s" data-set-restsub>Five seconds in this demo</p></div>
+            </div>
+            <div class="wm-card wm-ex"><p class="wm-ex__n" data-set-nextname>Lat Pulldown</p><p class="wm-ex__l" data-set-nextload>100 lb</p><p class="wm-ex__s">Next exercise</p></div>
+            <div class="wm-tabs"><span class="is-on">Today</span><span>History</span><span>Programme</span><span>More</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA: word-highlight (references/moments.md), copied from assets/moments/_demo/in-page.html: one statement
+       in its own section, on the apps' red -->
+  <section class="section statement ground-brand" id="data" data-moment="word-highlight" aria-labelledby="data-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="data-h">Your data</h2>
+      <p class="mo-wh__text">What you log is stored on <strong>your phone</strong>. The diary, weights, workouts and settings live in a database on the phone, and no server of ours holds them. Neither app has an account of its&nbsp;own.</p>
+      <div class="grid statement__foot">
+        <p class="span-6 t-lead">Food search, barcode lookup and reading a meal from a photo use the network. The privacy page lists each one and what it sends.</p>
+        <p class="span-4 start-9 statement__link"><a class="link" href="privacy/">Read the privacy page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS: every answer open; the app's Data & backups screen beside them. Why the app asks for Google data is here. -->
+  <section class="section" id="questions" style="--h: 1; --hm: 2" aria-labelledby="questions-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 faq__head">
+        <div class="section-head"><h2 id="questions-h">Questions</h2></div>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>When can I install the apps?</h3><p>Not yet. Both are in development, and neither is on Google Play.</p></div>
+        <div class="faq__item"><h3>Why does CaloricMaster ask for Google access?</h3><p>Only for the optional Google backup. If you connect a Google account, CaloricMaster keeps a copy of its database, with any progress photos, in a hidden app folder in your own Google Drive. It asks for access to that one folder and cannot see your other files.</p></div>
+        <div class="faq__item"><h3>Which backup files does CaloricMaster save?</h3><p>A backup file, a readable JSON copy and the diary as a CSV file. Android can also keep an encrypted copy in the phone's Google account; the phone's backup setting turns that off.</p></div>
+        <div class="faq__item"><h3>Does WorkoutMaster connect to the internet?</h3><p>No. The Android app does not ask for the internet permission.</p></div>
+        <div class="faq__item"><h3>Can I bring my history from another app?</h3><p>CaloricMaster imports a MacroFactor export. WorkoutMaster can import a workout log from a file.</p></div>
+      </div>
+      <div class="faq__side">
+        <div class="shot shot--data ui ui-shot cm" role="img" aria-label="CaloricMaster's Data and backups screen: the complete copy with Back up now and Save backup copy, the readable copy with Export and Save the diary as CSV, and Google backup with Connect Google account">
+          <p class="shot__title">Data &amp; backups</p>
+          <div class="cm-card cm-data"><p class="cm-data__t">The complete copy</p><p class="cm-ins__c">This is the file you restore from.</p><p class="cm-data__b"><span class="is-fill">Back up now</span><span>Save backup copy</span></p></div>
+          <div class="cm-card cm-data"><p class="cm-data__t">The readable copy</p><p class="cm-ins__c">JSON, so you can open it.</p><p class="cm-data__b"><span>Export</span><span>Save the diary as CSV</span></p></div>
+          <div class="cm-card cm-data"><p class="cm-data__t">Google backup</p><p class="cm-ins__c">Keeps dated copies of the backup file in a hidden folder of your Google Drive.</p><p class="cm-data__b"><span>Connect Google account</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Two Android apps by one developer</h2>
+        <p>In development. Not yet on Google Play.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#caloricmaster">See CaloricMaster<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="footer__mark" href="#top"><svg class="logo" viewBox="28 28 52 52" aria-hidden="true"><rect x="28" y="28" width="52" height="52" fill="#000"/><g stroke="#6e6e6e" stroke-width=".3" stroke-linejoin="round"><path fill="#f2c14e" d="M47.87,32.45 L51.47,34.3 L53.87,30.39 L56.27,34.3 L59.87,32.45 L59.87,37.25 L47.87,37.25 Z"/><path fill="#e8232f" d="M76.61,44.71 L70.84,54.94 L70.59,55.23 L55.28,66.54 L59.28,59.03 Z"/><path fill="#fff" d="M69.35,67.5 A20.37,20.37 0 1 1 69.53,47.29 L62.27,51.35 A12.05,12.05 0 1 0 62.17,63.31 Z"/></g></svg>CaloricMaster</a>
+          <p class="footer__lede">A calorie tracker and a workout log for Android.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>CaloricMaster</h3><ul><li><a href="#caloricmaster">Log a day</a></li><li><a href="#features">Features</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>WorkoutMaster</h3><ul><li><a href="#workoutmaster">Log a set</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Data</h3><ul><li><a href="#data">Your data</a></li><li><a href="#questions">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Privacy</h3><ul><li><a href="privacy/">Privacy page</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 CaloricMaster &nbsp; <a href="privacy/">Privacy</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

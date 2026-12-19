@@ -1,0 +1,36 @@
+# Only the files the site serves are tracked. The rest of this folder stays on this PC:
+# the design kit's unused files, its checker state (.taste-skill), the test tools and screenshots.
+/*
+!/.gitignore
+!/.nojekyll
+!/CNAME
+!/index.html
+!/site.css
+!/site.js
+!/favicon.svg
+!/share.jpg
+!/privacy/
+!/fonts/
+!/assets/
+/assets/**
+!/assets/**/
+!/assets/LICENSE.txt
+!/assets/system.css
+!/assets/system.js
+!/assets/ui/cards.css
+!/assets/ui/ui.js
+!/assets/motion/motion.css
+!/assets/motion/motion.js
+!/assets/backgrounds/backgrounds.css
+!/assets/backgrounds/backgrounds.js
+!/assets/layout/layout.css
+!/assets/layout/layout.js
+!/assets/icons/icon.css
+!/assets/effects/fx.js
+!/assets/effects/grain-gradient/effect.js
+!/assets/moments/lib.js
+!/assets/moments/moments.js
+!/assets/moments/pinned-chapters/moment.css
+!/assets/moments/pinned-chapters/moment.js
+!/assets/moments/word-highlight/moment.css
+!/assets/moments/word-highlight/moment.js

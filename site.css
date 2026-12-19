@@ -1,0 +1,499 @@
+/* Page CSS for caloricmaster.com: what sits inside the visuals (the phone, its two apps' screens, the demos' controls)
+   and the tokens of the apps' own look. Everything else is the kit's (assets/). */
+
+/* the lit ground behind UI, in the apps' own neutral (the apps are red, black and white) */
+:root, html[data-ground] {
+  --ground-bg: #e3e3e3; --ground-surface: #f1f1f1; --ground-ink: #141414; --ground-muted: #555555; --ground-accent: #c8323b;
+  --e-out: cubic-bezier(0.23, 1, 0.32, 1);        /* entering, answering a press */
+  --e-io: cubic-bezier(0.77, 0, 0.175, 1);        /* something already on screen that travels */
+  --cm-bg: #121212; --cm-card: #1e1e1e; --cm-line: #2a2a2a; --cm-track: #2e2e2e; --cm-ink: #f2f2f2; --cm-muted: #b4b4b4;
+  --cm-red: #e5484d; --cm-red-text: #e85e62; --cm-fill: #ce4145; --cm-warn: #f0a868;
+}
+.link--plain::after { content: none; }
+button.link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 500; }
+/* on the near-black ground the kit's quiet button (8% ink) reads as switched off: one step brighter, same shape and step */
+html[data-buttons="pill"] .btn--secondary { background: color-mix(in oklab, var(--ink) 19%, var(--bg)); }
+html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 27%, var(--bg)); }
+/* the nav marks the section on screen (site.js), drawn as the kit draws the current page */
+.nav__link[aria-current="true"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+/* a phone's bar holds the mark, the main button and the menu button: the name is read, not shown */
+@media (max-width: 639px) { .nav__logo { min-width: 44px; min-height: 44px; } }
+
+/* ------------------------------------------------------------ the phone (a drawn device, true size) */
+.device {
+  position: relative; flex: none; width: 280px; height: 570px; padding: 8px; border-radius: 40px;
+  background: #171717; box-shadow: inset 0 0 0 1px #3d3d3d, inset 0 0 0 3px #0b0b0b, 0 30px 50px -30px rgba(0, 0, 0, .55);
+  color: var(--cm-ink); text-align: left; cursor: default;
+}
+.device__screen {
+  position: relative; height: 100%; overflow: hidden; border-radius: 32px; display: flex; flex-direction: column; gap: 8px;
+  padding: 16px 12px 0; font-size: 12px; line-height: 1.3; letter-spacing: 0;
+}
+.device p, .shot p { margin: 0; max-width: none; }
+.device :is(ol, ul), .shot :is(ol, ul) { list-style: none; margin: 0; }
+.cm .device__screen, .shot.cm { background: var(--cm-bg); font-family: "Josefin Sans", system-ui, sans-serif; }
+.wm .device__screen { background: #000; font-family: "Archivo", system-ui, sans-serif; }
+.device svg, .shot svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* CaloricMaster's screens (dim dark theme, red accent; DashboardScreen.kt, DayNutritionSummary.kt, Tokens.kt) */
+.cm-head { padding: 0 4px; }
+.cm-head__date { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; }
+.cm-head__tab { font-size: 11px; color: var(--cm-muted); text-transform: uppercase; letter-spacing: .22em; }
+.cm-head__nav { display: flex; align-items: center; gap: 10px; margin-top: 6px !important; font-size: 13px; }
+.cm-head__nav svg { width: 14px; height: 14px; }
+.cm-card { background: var(--cm-card); border: 1px solid var(--cm-line); border-radius: 16px; }
+.cm-label { padding: 2px 4px 0; font-size: 11px; color: var(--cm-muted); letter-spacing: .08em; }
+.cm-sum { padding: 12px; display: grid; gap: 6px; }
+.cm-sum__top { display: flex; align-items: flex-end; gap: 5px; white-space: nowrap; }
+.cm-sum__kcal { font-size: 28px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cm-sum__of, .cm-sum__left { font-size: 12px; color: var(--cm-muted); padding-bottom: 2px; }
+.cm-sum__left { margin-left: auto; font-weight: 500; color: var(--cm-ink); }
+.cm-sum__left.is-over, .cm-macro__left.is-over { color: var(--cm-warn); }
+.cm-sum__foot { font-size: 11px; color: var(--cm-muted); }
+.cm-bar { position: relative; height: 8px; border-radius: 99px; background: var(--cm-track); overflow: hidden; }
+.cm-bar--sm { height: 6px; }
+.cm-bar > i { position: absolute; inset: 0; border-radius: inherit; background: var(--c); transform: translateX(calc((var(--f, 0) - 1) * 100%)); transition: transform 700ms var(--e-out); }
+.cm-bar > b { position: absolute; inset: 0 0 0 80%; background: var(--cm-warn); transform-origin: 0 50%; transform: scaleX(var(--o, 0)); transition: transform 700ms var(--e-out); }
+.cm-sum .cm-bar::after { content: ""; position: absolute; left: 80%; top: 0; bottom: 0; width: 2px; background: var(--cm-muted); }
+.cm-macro { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 2px; }
+.cm-dot { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--c); color: #121212; font: 700 10px/1 "Archivo", sans-serif; padding-top: 1px; }
+.cm-macro__amt { margin-left: auto; font-variant-numeric: tabular-nums; }
+.cm-macro__left { width: 62px; text-align: right; font-size: 11px; color: var(--cm-muted); font-variant-numeric: tabular-nums; }
+.cm-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 8px 12px 6px; height: 62px; align-items: end; }
+.cm-week > span { display: grid; grid-template-rows: 1fr auto; gap: 4px; height: 100%; justify-items: center; align-items: end; font-size: 11px; color: var(--cm-muted); }
+.cm-week i { width: 100%; height: calc(var(--v) * 100%); border-radius: 4px; background: #4a90e2; opacity: .55; }
+.cm-week .is-today { color: var(--cm-ink); }
+.cm-week .is-today i { opacity: 1; }
+.cm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cm-ins { padding: 10px 12px; display: grid; gap: 2px; font-size: 11px; color: var(--cm-muted); }
+.cm-ins__v { font-size: 17px; font-weight: 700; color: var(--cm-ink); font-variant-numeric: tabular-nums; }
+.cm-ins__v small { font-size: 11px; font-weight: 400; color: var(--cm-muted); }
+.cm-ins svg { width: 100%; height: 26px; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.device .cm-pair svg { display: none; }       /* on the phone the docked search pill covers the charts' line: the cards show their figures */
+.cm-ins svg path { vector-effect: non-scaling-stroke; }
+.cm-ins__c { font-size: 12px; color: var(--cm-muted); }
+.cm-search { position: absolute; left: 12px; right: 12px; bottom: 62px; height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 8px;
+  border-radius: 99px; background: #2e2e2e; border: 1px solid #3a3a3a; font-size: 13px; color: var(--cm-muted); box-shadow: 0 8px 16px rgba(0, 0, 0, .5); }
+.cm-search svg { width: 16px; height: 16px; }
+.cm-search span { flex: 1; }
+.cm-tabs, .wm-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; display: grid; align-items: center; justify-items: center;
+  background: #1a1a1a; border-top: 1px solid var(--cm-line); font-size: 11px; color: var(--cm-muted); padding-bottom: 4px; white-space: nowrap; }
+.cm-tabs { grid-template-columns: 1.15fr 1fr 52px .95fr .8fr; padding-inline: 4px; font-size: 10.5px; letter-spacing: -.01em; }
+.cm-tabs .is-on, .wm-tabs .is-on { color: var(--cm-red-text); font-weight: 600; }
+.cm-tabs__add { width: 40px; height: 40px; margin-top: -18px; border-radius: 50%; display: grid; place-items: center; background: var(--cm-fill); color: #fff; box-shadow: 0 0 0 4px #1a1a1a; }
+.cm-tabs__add svg { width: 16px; height: 16px; stroke-width: 2; }
+/* the food log shows the newest four entries: the screen has room for four whole rows */
+.cm-log { padding: 0 4px; height: 176px; overflow: hidden; display: grid; grid-auto-rows: 44px; align-content: start; }
+.cm-log li { display: grid; grid-template-columns: 1fr auto; align-content: center; column-gap: 8px; border-bottom: 1px solid var(--cm-line); font-size: 13px; }
+.cm-log li b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.cm-log li small { grid-column: 1 / -1; font-size: 11px; color: var(--cm-muted); }
+.cm-log li.is-new { animation: log-in 420ms var(--e-out) both; }
+@keyframes log-in { from { opacity: 0; transform: translateY(-10px); } }
+.cm-health { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cm-health > div { display: grid; gap: 6px; }
+.cm-health .cm-ins__v { font-size: 26px; }
+.cm-data { padding: 14px; display: grid; gap: 4px; }
+.cm-data__t { font-size: 15px; font-weight: 600; }
+/* the app's buttons at the mock's scale (40dp on a 412dp screen, drawn at 280px) */
+.cm-data__b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px !important; }
+.cm-data__b span { height: 28px; padding: 2px 12px 0; display: inline-flex; align-items: center; border-radius: 99px; border: 1px solid #3a3a3a; font-size: 12px; }
+.cm-data__b .is-fill { background: var(--cm-fill); border-color: var(--cm-fill); color: #fff; }
+
+/* the kcal figure rolls a digit at a time (site.js; transform only): one digit stands in each cell at rest */
+.roll { display: inline-flex; }
+.roll__d { position: relative; display: block; height: 1em; line-height: 1; overflow: hidden; }
+.roll__d > span { display: block; }
+.roll__d > span + span { position: absolute; left: 0; top: 0; }
+
+/* WorkoutMaster's screens, drawn in red, black and white (LoggingScreen.kt, SessionParts.kt) */
+.wm-head { padding: 2px 4px 0; }
+.wm-head__kick { font-size: 12px; color: var(--cm-red-text); font-weight: 500; }
+.wm-head__name { font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
+.wm-head__sub { font-size: 12px; color: var(--cm-muted); }
+.wm-card { background: #111; border: 1px solid #2c2c2c; border-radius: 16px; padding: 12px; }
+.wm-next { display: grid; gap: 10px; }
+.wm-stats { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; }
+.wm-stats p { font-size: 11px; color: var(--cm-muted); }
+.wm-stats b { display: block; font-size: 18px; line-height: 1.15; color: var(--cm-ink); font-weight: 700; }
+.wm-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.wm-chips span { padding: 3px 8px; border-radius: 99px; background: #1e1e1e; font-size: 11px; color: var(--cm-muted); }
+.wm-start { height: 40px; display: grid; place-items: center; border-radius: 99px; background: var(--cm-fill); color: #fff; font-size: 15px; font-weight: 700; }
+.wm-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wm-alt span { height: 28px; display: grid; place-items: center; border-radius: 99px; border: 1px solid #2c2c2c; font-size: 12px; color: var(--cm-muted); }
+.wm-ex { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; }
+.wm-ex__n { font-size: 14px; font-weight: 700; }
+.wm-ex__l { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wm-ex__s { grid-column: 1 / -1; font-size: 11px; color: var(--cm-muted); }
+.wm-tabs { grid-template-columns: repeat(4, 1fr); background: #0a0a0a; border-top-color: #2c2c2c; }
+.wm-bar { display: flex; align-items: center; gap: 8px; padding: 0 4px; height: 28px; font-size: 14px; font-weight: 700; }
+.wm-bar svg { width: 16px; height: 16px; }
+.wm-bar__fin { margin-left: auto; color: var(--cm-red-text); font-weight: 500; font-size: 13px; }
+.wm-set { display: grid; gap: 6px; }
+.wm-done { padding: 0; height: 66px; display: grid; grid-auto-rows: 22px; align-content: start; margin-top: 2px !important; }
+.wm-done li { display: grid; grid-template-columns: 18px 1fr 14px; align-items: center; font-size: 12px; color: var(--cm-muted); }
+.wm-done li b { font-weight: 500; color: var(--cm-ink); font-variant-numeric: tabular-nums; }
+.wm-done li i { width: 12px; height: 12px; border-radius: 50%; background: var(--cm-red); position: relative; }
+.wm-done li i::after { content: ""; position: absolute; left: 4.5px; top: 2.5px; width: 3px; height: 6px; border: solid #000; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.wm-done li.is-new { animation: log-in 360ms var(--e-out) both; }
+.wm-set__lab { font-size: 11px; color: var(--cm-muted); margin-top: 2px !important; }
+.wm-set__hint { font-size: 11px; color: var(--cm-muted); text-align: center; }
+.wm-load { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 4px; }
+.wm-step { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #3a3a3a; background: #1c1c1c; color: var(--cm-ink); display: grid; place-items: center; }
+.wm-step svg { width: 16px; height: 16px; stroke-width: 2; }
+.wm-read { display: flex; align-items: flex-end; justify-content: center; gap: 5px; min-width: 0; }
+.wm-read__u { font-size: 13px; line-height: 1; font-weight: 500; color: var(--cm-muted); width: 16px; padding-bottom: 7px; }   /* on the digits' foot, not under the flaps */
+/* the load readout: one flap a character; a flap whose character changes turns over (site.js, rotateX) */
+.wm-flap { display: inline-flex; gap: 2px; perspective: 300px; font-size: 26px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.wm-flap__c { position: relative; width: 19px; height: 36px; display: grid; place-items: center; border-radius: 6px; background: #1c1c1c; backface-visibility: hidden; transform-origin: 50% 50%; }
+.wm-flap__c::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; opacity: .7; }
+.wm-flap__c.is-dot { width: 8px; background: none; }
+.wm-flap__c.is-dot::after { content: none; }
+.wm-flap__c.is-off { visibility: hidden; }
+.wm-go { height: 40px; display: grid; place-items: center; border-radius: 99px; background: var(--cm-fill); color: #fff; font-size: 15px; font-weight: 700; }
+.wm-rest { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; padding: 10px 12px; }
+.wm-ring { position: relative; width: 56px; height: 56px; display: grid; place-items: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wm-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wm-ring circle { stroke: #2c2c2c; stroke-width: 5; }
+.wm-ring .wm-ring__arc { stroke: var(--cm-red); stroke-width: 5; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.wm-rest[data-state="run"] .wm-ring__arc { stroke-dashoffset: 0; }      /* site.js drains it over the rest; with no animation it stands full */
+.wm-rest[data-state="over"] .wm-ring__arc { stroke-dashoffset: 0; }
+.wm-rest[data-state="over"] .wm-ring { animation: rest-over 900ms var(--e-io) 3; }
+@keyframes rest-over { 50% { transform: scale(1.1); opacity: .6; } }
+.wm-rest__lab { font-size: 14px; font-weight: 700; }
+.wm-rest[data-state="over"] .wm-rest__lab { color: var(--cm-red-text); }
+
+/* ------------------------------------------------------------ the phones are 3D objects
+   A body with a thickness (slices between its faces, site.js) and a screen whose parts stand off the glass. At rest
+   every phone faces the visitor square on: its thickness shows because the eye point (perspective-origin) is up
+   and to one side of it, not because it is turned. A drag turns a phone and a mouse pointer makes it lean. */
+.device, .device__screen { transform-style: preserve-3d; }
+.device__screen { overflow: visible; }
+.device__screen::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, 0) 36%); }
+.device__screen > * { transform: translateZ(var(--z, 10px)); }
+.device__screen > :is(.cm-head, .wm-head, .wm-bar, .cm-label) { --z: 5px; }
+.device__screen > :is(.cm-card, .wm-card, .cm-pair, .cm-log) { --z: 13px; }
+.device__screen > :is(.cm-sum, .wm-set, .wm-next) { --z: 20px; }
+.device__screen > .cm-search { --z: 30px; }
+.device__screen > :is(.cm-tabs, .wm-tabs) { --z: 2px; border-radius: 0 0 32px 32px; transform-style: preserve-3d; }
+.device__screen > .cm-tabs > .cm-tabs__add { transform: translateZ(22px); }
+.device__screen > :is(.cm-card, .wm-card), .device__screen > .cm-pair > .cm-card { box-shadow: 0 16px 22px -10px rgba(0, 0, 0, .7); }
+.slab { position: absolute; inset: 0; border-radius: 40px; pointer-events: none;
+  background: linear-gradient(100deg, #474747, #191919 20%, #2c2c2c 58%, #0e0e0e); }
+.slab--back { background: linear-gradient(140deg, #232323, #101010 60%, #1b1b1b); box-shadow: inset 0 0 0 1px #343434; }
+.slab--back::after { content: ""; position: absolute; right: 26px; top: 26px; width: 58px; height: 58px; border-radius: 18px; background: #0a0a0a; box-shadow: inset 0 0 0 1px #2d2d2d; }
+.d3, .flip__scene { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.d3.is-held, .flip__scene.is-held { cursor: grabbing; }
+.d3 { position: relative; flex: none; perspective: 1400px; perspective-origin: calc(50% - 460px) calc(50% - 300px); }
+.d3--r { perspective-origin: calc(50% + 460px) calc(50% - 300px); }
+/* the glass is the page's own plane and the body lies behind it (26px), so a phone is drawn at its true size;
+   it turns about the middle of its body */
+.d3__obj { position: relative; transform-style: preserve-3d; transform-origin: 50% 50% -13px; will-change: transform; }
+.d3::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -22px; height: 36px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .32), transparent); z-index: -1; pointer-events: none; }
+
+/* the hero's phone: its back is the other app. site.js turns the body by the clock or by the visitor's drag, and
+   shows the face that is towards the visitor */
+.hero__media.flip { flex-direction: column; justify-content: safe center; gap: 20px; padding: 24px; border: 0; }
+.flip__tabs { flex: none; flex-wrap: nowrap; gap: 0; padding: 4px; border-radius: 99px; background: #0a0a0a; --line: transparent; --line-strong: transparent; }
+.flip__tabs .tab { height: 44px; padding: 0 20px; font-size: 15px; }
+.flip__scene { flex: none; perspective: 1400px; perspective-origin: calc(50% - 460px) calc(50% - 300px); }
+.flip__body { position: relative; width: 280px; height: 570px; transform-style: preserve-3d; transform-origin: 50% 50% -13px; will-change: transform; }
+.flip__face { position: absolute; inset: 0; box-shadow: inset 0 0 0 1px #3d3d3d, inset 0 0 0 3px #0b0b0b; }
+.flip[data-face="front"] .flip__face--back, .flip[data-face="back"] .flip__face--front, .flip:not([data-face]) .flip__face--back { visibility: hidden; }
+.flip__face--back { transform: translateZ(-26px) rotateY(180deg); }
+.flip__scene::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -26px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); z-index: -1; pointer-events: none; }
+
+/* the windows beside the features and the questions are slabs too: square on, a back plate behind them for their
+   thickness, their parts off the panel */
+.mo-pc__visual, .faq__side { perspective: 1400px; perspective-origin: calc(50% - 520px) calc(50% - 320px); }
+.shot { position: relative; transform-style: preserve-3d; }
+.shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, #3c3c3c, #161616 30%, #0c0c0c); transform: translateZ(-16px); pointer-events: none; }
+.shot > * { transform: translateZ(14px); }
+.shot--pair > .cm-card, .shot--data > .cm-card { transform: translateZ(22px); box-shadow: 0 16px 22px -12px rgba(0, 0, 0, .7); }
+@media (max-width: 1023px) { .hero__media.flip { justify-content: flex-start; } }
+/* reduced motion: the same two states, swapped at once; nothing rolls, fills or pulses */
+/* a short desktop screen (a laptop at 1366x650): smaller hero words, so both buttons stay on the first screen */
+@media (min-width: 1024px) and (max-height: 760px) { :root { --ly-scale: .8; } .hero .hero__lead { font-size: 17px; } }
+/* a short desktop screen cannot hold a demo's words, controls and phone in one screen: these sections grow with
+   what they hold, as the kit lets every section do on a tablet, so nothing lies over the next section */
+@media (min-width: 1280px) and (max-height: 760px) {
+  main > :is(#caloricmaster, #workoutmaster, #questions) { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main > :is(#caloricmaster, #workoutmaster, #questions) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+/* the hero phone's lean towards a mouse pointer has its own layer, so the turn is untouched */
+.flip__tilt { transform-style: preserve-3d; will-change: transform; }
+/* a phone: the frame is as tall as the whole phone, so the flip is seen whole; the hero grows past the first screen */
+@media (max-width: 639px) {
+  .hero--split .hero__media.flip { flex: none; height: auto; padding: 20px 16px 44px; }
+  .flip__scene { zoom: .86; }
+}
+/* reduced motion: gentler, not nothing. The same two states with a short fade in place of the turn; nothing
+   travels, rolls or pulses. The kit's blanket rule sets every duration to nothing, hence the !important. */
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .flip[data-side="front"] .flip__scene .flip__face--front, .flip[data-side="back"] .flip__scene .flip__face--back { animation: fade-in 260ms ease both !important; animation-duration: 260ms !important; }
+  .cm .cm-sum .cm-bar > i, .cm .cm-sum .cm-bar > b { transition: transform 260ms ease !important; transition-duration: 260ms !important; }
+  .cm .cm-log li.is-new, .wm .wm-done li.is-new { animation: fade-in 260ms ease both !important; animation-duration: 260ms !important; }
+  .wm-rest[data-state="over"] .wm-ring { animation: none; }
+}
+
+/* ------------------------------------------------------------ the demos' frames and controls
+   The words, then the stage: the controls and the frame that holds the phone. From 640px the frame stands beside
+   both, as tall as the screen leaves; on a phone the controls sit over the phone, so a tap and its result share a
+   screen, and the frame takes what the screen leaves, the phone running out under its foot. */
+.demo { row-gap: var(--s-6); }
+.demo__copy .section-head p + p { margin-top: var(--s-3); color: var(--ink); }
+.demo__label { color: var(--muted); margin-bottom: var(--s-3); }
+.demo__reset { margin-top: var(--s-4); min-height: 28px; }
+.demo__btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); max-width: 480px; }
+.demo__btns > .btn { width: 100%; justify-content: center; touch-action: manipulation; }
+.demo__btns--set { margin-top: var(--s-4); }
+.demo__btns--set > .btn--primary { grid-column: 1 / -1; }
+.demo__frame { padding: 24px; }
+@media (min-width: 640px) {
+  .demo { grid-template-rows: auto minmax(0, 1fr); }
+  .demo__stage { display: contents; }
+  .demo > .demo__copy { grid-column: 1 / span 6; grid-row: 1; }
+  .demo__ctl { grid-column: 1 / span 6; grid-row: 2; }
+  /* the frame follows the page while its controls are worked, on a screen too short to hold both at once */
+  .demo__frame { grid-column: 7 / -1; grid-row: 1 / span 2; height: var(--ly-fit); min-height: 0; padding: 16px; position: sticky; top: calc(var(--nav, 72px) + 16px); align-self: start; }
+  .faq__head, .faq__side { grid-column: 1 / span 6; }
+  .faq__head { grid-row: 1; }
+  .faq__side { grid-row: 2; }
+  #questions .faq { grid-column: 7 / -1; grid-row: 1 / span 2; }
+}
+@media (min-width: 640px) and (max-width: 719px) { .demo__frame { padding: 4px; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .shot--data { zoom: .86; }
+  /* a tablet's answer column is narrow: tighter rows and the small text size keep the section on its one screen */
+  .faq > .faq__item { padding-block: var(--s-4); }
+  .faq > .faq__item > p { font-size: var(--t-small); }
+}
+@media (min-width: 1024px) {
+  .demo > .demo__copy, .demo__ctl { grid-column: 1 / span 5; }
+  .demo__frame { padding: 24px; }
+  .faq__head, .faq__side { grid-column: 1 / span 5; }
+}
+@media (max-width: 639px) {
+  .wrap.demo { display: flex; flex-direction: column; row-gap: var(--s-5); }
+  .demo__copy .section-head { margin-bottom: 0; }
+  /* the section grows with what it holds: the frame is tall enough for the part of the screen a press changes */
+  .demo > .demo__copy, .demo__stage { flex: none; }
+  .demo__stage { row-gap: var(--s-4); }
+  .demo__stage > .demo__frame { flex: none; height: 420px; align-items: flex-start; padding: 16px 0 0; margin-inline: calc(var(--gut) * -1); }
+  .demo__frame .d3 { zoom: .88; }
+  .demo__btns > .btn { padding-inline: 12px; }
+  .demo__btns { max-width: none; }
+  .demo__btns--set { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-4); }
+  .demo__reset { margin-top: var(--s-2); }
+  #caloricmaster .demo__frame .cm-tabs { display: none; }        /* under the frame's foot here */
+  /* WorkoutMaster keeps its two screens: the frame takes what they leave and shows the whole phone */
+  #workoutmaster .demo__stage { flex: 1 1 auto; }
+  #workoutmaster .demo__stage > .demo__frame { flex: 1 1 auto; height: auto; min-height: 560px; align-items: safe center; padding: 24px 0; }
+  .demo__copy .section-head p + p { margin-top: var(--s-5); }
+}
+
+/* a part of an app's screen, drawn as a window */
+.shot { width: min(100%, 400px); padding: 20px; border-radius: 24px; color: var(--cm-ink); font-size: 13px; line-height: 1.35; display: grid; gap: 12px; text-align: left;
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .55); cursor: default; }
+.shot__title { font-size: 17px; font-weight: 700; }
+.shot__rows { padding: 0; display: grid; gap: 8px; }
+.shot__rows li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: center; }
+.shot__rows svg { width: 36px; height: 36px; padding: 10px; border-radius: 12px; background: #341b1b; color: var(--cm-red-text); }
+.shot__rows span { display: grid; font-size: 12px; color: var(--cm-muted); }
+.shot__rows b { font-size: 14px; font-weight: 600; color: var(--cm-ink); }
+.shot--pair { width: min(100%, 460px); grid-template-columns: 1fr 1fr; }
+.shot--wide { width: min(100%, 500px); }
+.shot--wide .shot__rows { grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.cm-ins--lg { padding: 14px; font-size: 13px; gap: 4px; }
+.cm-ins--lg .cm-ins__v { font-size: 24px; }
+.cm-ins--lg svg { height: 40px; margin: 4px 0; }
+/* the Data & backups screen beside the questions, on the page's ground with the app's own edge */
+.shot--data { width: min(100%, 440px); border: 1px solid var(--cm-line); box-shadow: none; }
+.faq__side { align-self: start; }
+.faq__head .section-head { margin-bottom: 0; }
+/* the answers run down to the section's foot: what the screen leaves goes between them, not under the last */
+#questions > .wrap { grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s-6); }
+#questions .faq { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+@media (max-width: 639px) { #questions > .wrap { grid-template-rows: none; } #questions .faq { display: block; } }
+
+/* pinned-chapters at rest (reduced motion, a tablet, a phone, no script): the section keeps whole screens, and each
+   step's window stands in a frame as tall as its row. Live it is the kit's two screens. */
+[data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--lit { overflow: hidden; }
+main > #features[data-moment]:not(.is-live) { height: 200vh; height: 200svh; min-height: 0; display: flex; flex-direction: column; }
+#features:not(.is-live) > .mo-pc__grid { flex: 1 1 auto; min-height: 0; height: auto; grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; }
+#features:not(.is-live) .mo-pc__text { min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
+#features:not(.is-live) .mo-pc__steps { min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+#features:not(.is-live) .mo-pc__step { min-height: 0; }
+#features:not(.is-live) .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; height: 100%; min-height: 0; padding: 16px; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > #features[data-moment]:not(.is-live) { height: 100vh; height: 100svh; }
+  #features:not(.is-live) .mo-pc__steps { gap: var(--s-4); }
+  #features:not(.is-live) .mo-pc__step { padding-top: var(--s-4); }
+  #features:not(.is-live) .shot { zoom: .8; }
+}
+@media (max-width: 639px) {
+  /* a phone: two screens at least, each step's words over its window */
+  main > #features[data-moment]:not(.is-live) { height: auto; min-height: 200vh; min-height: 200svh; }
+  #features:not(.is-live) .mo-pc__step { grid-template-rows: auto auto minmax(0, 1fr); }
+  #features:not(.is-live) .mo-pc__visual.mo-pc__visual--lit { min-height: 216px; padding: 12px; }
+}
+
+/* the data statement: larger than the kit's h2 size, with the network line and the privacy link at its foot */
+#data .mo-wh__text { font-size: clamp(28px, 3.9vw, 56px); max-width: 1120px; margin-top: var(--s-4); }
+.statement__foot { margin-top: var(--s-9); align-items: end; }
+.statement__link { text-align: right; }
+@media (max-width: 1023px) { .statement__link { text-align: left; } }
+.footer__mark { gap: var(--s-3); color: var(--ink); text-decoration: none; }
+
+@media (max-width: 899px) {
+  .shot--wide .shot__rows span { font-size: 0; }                  /* a phone, a small tablet: the six ways by name */
+  .shot--wide .shot__rows b { font-size: 13px; }
+}
+@media (max-width: 639px) {                  /* a phone: the six ways by name */
+  .shot--wide .shot__rows b { font-size: 13px; }
+  .cm-health .cm-ins__v { font-size: 21px; }
+  .footer__lede { display: none; }                                /* the hero says it; the footer keeps one screen */
+  .statement__foot { margin-top: var(--s-7); }
+  .shot { padding: 16px; }
+}
+
+
+/* ============================================================ the apps' own marks, the header, the phone's details
+   (every look) */
+.logo { display: block; flex: none; width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.nav__logo .logo, .nav__logo svg.logo { width: 36px; height: 36px; }
+.nav__logo { gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: 0; }
+.footer__mark .logo { width: 44px; height: 44px; margin-right: 4px; }
+.footer__mark { font-size: clamp(24px, 2.6vw, 36px); white-space: nowrap; }
+.logo--h { width: 48px; height: 48px; border-radius: 12px; margin-bottom: 16px; }
+.nav .nav__actions { display: none !important; }
+.nav .nav__toggle { margin-left: auto !important; }                                   /* one main button a screen: the hero's */
+.nav__link { font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+@media (min-width: 1024px) { .hero--split .hero__text { grid-column: 1 / span 7; } .hero--split .hero__media.flip { grid-column: 8 / -1; padding: 0 12px 12px; justify-content: flex-start; } }
+.hero__media.flip::before { content: none; }                      /* the kit's empty first box would push the switch a gap down */
+/* the phone: a lighter metal rim, a camera in the glass, two keys on its side */
+.device, .flip__face { box-shadow: inset 0 0 0 1px #7a7a7a, inset 0 0 0 3px #0b0b0b; }
+.device__screen::after { content: ""; position: absolute; top: 6px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1.5px #1d1d1d; transform: translateZ(1px); pointer-events: none; }
+.side-key { position: absolute; right: -3px; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #2c2c2c, #7a7a7a); transform: translateZ(-13px); pointer-events: none; }
+.side-key--a { top: 122px; height: 44px; }
+.side-key--b { top: 184px; height: 80px; }
+/* no boxes round the phones and windows: they stand on the page's own ground */
+.hero__media.flip, .demo__frame.frame, #features .mo-pc__visual.mo-pc__visual--lit, .mo-pc__visuals.frame { background: none; border: 0; border-radius: 0; }
+.hero__media.flip { overflow: visible; }
+@media (min-width: 640px) { .demo__frame.frame { overflow: visible; } }
+.shot { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 50px -30px rgba(0, 0, 0, .55); }
+
+/* ============================================================ the red poster
+   The first screen and the data statement stand on the apps' red (the kit's brand
+   ground, with black for its buttons and its marked words); every other section is black. Headings are set in
+   capitals like the apps' own screen headers, and each demo phone stands on a red disc. */
+.ground-brand {
+  --action: #0a0a0a; --action-ink: #fff; --accent: #0a0a0a; --accent-ink: #fff; --muted: #fff;
+  background: linear-gradient(155deg, #d23a43, #c8323b 55%, #ad222b);   /* light enough behind the words for black at 3.7:1 or better, dark enough for white at 4.5:1 */
+}
+.ground-brand ::selection { background: #0a0a0a; color: #fff; }
+.nav { border-bottom-color: transparent; }
+h1, main h2, .closing h2 { font-weight: 700; text-transform: uppercase; letter-spacing: .005em; }
+.hero h1 { line-height: 1; letter-spacing: .005em; }
+.hero h1 em { display: block; }                               /* the second sentence on its own line, in its own colour */
+main h2, .closing h2 { line-height: 1.04; }
+.hero h1 em { font-style: normal; color: #0a0a0a; }
+.hero__kicker .dot { background: #fff; }
+/* the second button on red: an outline, not the kit's tinted pill (pink on red) */
+html[data-buttons="pill"] .ground-brand .btn--secondary { background: rgb(0 0 0 / .16); color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .75); }
+html[data-buttons="pill"] .ground-brand .btn--secondary:hover { background: rgb(0 0 0 / .3); }
+.ground-brand :focus-visible { outline-color: #fff; }
+/* each demo phone on a red disc; the feature windows in a red light */
+.demo__frame.frame { background: radial-gradient(circle closest-side at 50% 50%, #c8323b 99.4%, rgb(192 39 45 / 0) 100%); }
+/* a phone's screen is too narrow for a disc to show beside the phone: there each demo phone stands on a red band
+   that crosses the screen (CaloricMaster's phone rises out of its band and is cut at the band's foot) */
+@media (max-width: 639px) {
+  #caloricmaster .demo__frame.frame { background: linear-gradient(rgb(200 50 59 / 0) 44px, #c8323b 44px); }
+  #workoutmaster .demo__frame.frame { background: linear-gradient(rgb(200 50 59 / 0) 6%, #c8323b 6% 94%, rgb(200 50 59 / 0) 94%); }
+}
+/* the red disc stands behind the feature windows where they share one tall frame (the live, pinned version);
+   in the stacked version each window's row is too short to hold a disc whole */
+#features.is-live .mo-pc__visuals.frame { background: radial-gradient(circle closest-side at 50% 50%, #c8323b 99.4%, rgb(200 50 59 / 0) 100%); }
+/* the statement on red: words not yet reached rest in a lighter red, the marked words turn black */
+#data .mo-wh .mo-w { color: rgb(255 255 255 / .7); }
+#data .mo-wh .mo-w.is-on { color: #fff; }
+#data .mo-wh strong .mo-w.is-on { color: #0a0a0a; }
+@media (prefers-reduced-motion: reduce) { #data .mo-wh .mo-w { color: #fff; } #data .mo-wh strong .mo-w { color: #0a0a0a; } }
+#data .mo-wh__text { font-weight: 600; }
+/* the headline's size: capitals run a quarter wider than the kit's mixed case, so the type steps down to keep a
+   headline of the hero's full length on three lines */
+@media (min-width: 1024px) { :root { --ly-scale: .8; } }
+/* the review's small things */
+html { color-scheme: dark; scrollbar-color: #5a5a5a #0a0a0a; }
+:focus-visible { outline-color: #fff; }                            /* the kit's ring is the button's own red */
+.demo__btns .btn:disabled { opacity: .4; cursor: not-allowed; }
+.demo__note { display: block; margin-top: var(--s-2); color: var(--muted); font-size: var(--t-small); }
+.demo__frame :is([data-set-key], .cm-tabs__add) { cursor: pointer; }
+.demo__copy .section-head p { font-size: 18px; }
+.ground-brand .btn--secondary { text-decoration: none; }
+@media (max-width: 639px) { .hero h1 { font-size: 33px; } }
+@media (max-width: 359px) { .flip__tabs .tab { padding: 0 12px; font-size: 14px; } }
+/* the bar has no button: the name stands left and the four words right, on the page's two edges */
+@media (min-width: 1024px) { .nav.nav--centre .nav__bar { grid-template-columns: auto minmax(0, 1fr); } .nav.nav--centre .nav__links { justify-self: end; } .nav__item:last-child > .nav__link { padding-right: 0; } .nav__item:last-child > .nav__link[aria-current="true"]::after { right: 0; } }
+/* a tablet's half-width column: the longest word of a demo's heading (the app's name, in capitals) has to fit it */
+.demo__copy .section-head > * { min-width: 0; }
+.demo__copy h2 { overflow-wrap: normal; }
+@media (min-width: 640px) and (max-width: 1023px) { .demo__copy h2 { font-size: clamp(26px, 4.1vw, 36px); } }
+@media (min-width: 1024px) and (max-width: 1279px) { .demo > .demo__copy { grid-column: 1 / span 6; } .demo__copy h2 { font-size: min(var(--t-h2), 4.1vw); } }
+@media (min-width: 1280px) { .demo__copy h2 { font-size: min(var(--t-h2), 3.6vw); } }
+/* where the kit gives a text link a 44px tap height, its underline stays under the words (padding, not a tall box) */
+@media (max-width: 639px) { button.link, .statement__link .link { display: inline-block; min-height: 0; padding-block: 12px; } }
+
+/* ---------------------------------------------------------------- the privacy page (privacy/index.html)
+   A document: the red title band, then one reading column with its contents list beside it. Its blocks
+   are main > div, so the one-screen section heights above never reach it. */
+.doc-hero { padding: calc(var(--nav) + clamp(48px, 7vw, 96px)) 0 clamp(40px, 5vw, 64px); }
+.doc-hero__date { font-size: var(--t-small); font-weight: 500; letter-spacing: .01em; }
+.doc-hero h1 { margin-top: var(--s-3); font-size: clamp(40px, 6.4vw, 88px); line-height: .98; }
+.doc-hero__lead { margin-top: var(--s-5); max-width: 46ch; font-size: var(--t-lead); line-height: 1.5; }
+.doc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+       padding-block: clamp(48px, 6vw, 88px) clamp(72px, 9vw, 128px); }
+.doc__toc { grid-column: 1 / span 3; align-self: start; position: sticky; top: calc(var(--nav) + 32px); }
+.doc__toc-h { font-size: var(--t-label); font-weight: 500; letter-spacing: .01em; color: var(--muted); margin-bottom: var(--s-2); }
+.doc__toc a { display: flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--muted);
+              text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+              transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease); }
+.doc__toc a:hover { color: var(--ink); text-decoration-color: var(--p-accent); }
+.doc__body { grid-column: 5 / span 8; max-width: 68ch; }
+.doc__body > section { scroll-margin-top: calc(var(--nav) + 24px); }
+.doc__body > section + section { margin-top: clamp(48px, 5vw, 64px); padding-top: clamp(32px, 3vw, 40px); border-top: 1px solid var(--line); }
+.doc__body h2 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: var(--s-5); }
+.doc__body h3 { font-size: 22px; font-weight: 600; letter-spacing: -.01em; margin-bottom: var(--s-3); }
+.doc__body p, .doc__body li { font-size: 17px; line-height: 1.6; }
+.doc__body p + p, .doc__body ul + p, .doc__body p + ul, .doc__body dl + p, .doc__body p + dl { margin-top: var(--s-4); }
+.doc__body ul > li { position: relative; padding-left: 22px; }
+.doc__body ul > li + li { margin-top: var(--s-3); }
+.doc__body ul > li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent); }
+.doc__short li { font-size: var(--t-lead) !important; }
+.doc__body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.doc__body a:hover { text-decoration-color: currentColor; }
+/* each network feature: a name, then four labelled rows */
+.flow { margin-top: var(--s-7, 40px); }
+.flow dl, .doc__terms { border-bottom: 1px solid var(--line); }
+.flow dl > div, .doc__terms > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: var(--s-5); padding-block: 12px; border-top: 1px solid var(--line); }
+.flow dt, .doc__terms dt { font-size: var(--t-small); font-weight: 500; color: var(--muted); padding-top: 3px; }
+.flow dd, .doc__terms dd { margin: 0; font-size: 16px; line-height: 1.55; }
+.flow__note { margin-top: var(--s-3); font-size: 16px !important; color: var(--muted); }
+@media (max-width: 1023px) {
+  .doc__toc { grid-column: 1 / -1; position: static; margin-bottom: var(--s-8, 48px); }
+  .doc__toc ol { columns: 2; column-gap: var(--gutter); }
+  .doc__toc li { break-inside: avoid; }
+  .doc__body { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .doc__toc a { font-size: 14px; }
+  .doc__body p, .doc__body li { font-size: 16px; }
+  .doc__short li { font-size: 17px !important; }
+  .flow dl > div, .doc__terms > div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .flow dt, .doc__terms dt { padding-top: 0; }
+}
+/* beside the text (1024 and up, a mouse): rows close enough that the whole list fits a 768px-tall screen;
+   the section being read is marked in the list (privacy/index.html sets aria-current) */
+@media (min-width: 1024px) { .doc__toc a { min-height: 34px; } }
+.doc__toc a[aria-current="true"] { color: var(--ink); text-decoration-color: var(--p-accent); }
