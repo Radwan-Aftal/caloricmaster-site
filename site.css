@@ -364,6 +364,8 @@ main > #features[data-moment]:not(.is-live) { height: 200vh; height: 200svh; min
 .logo { display: block; flex: none; width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
 .nav__logo .logo, .nav__logo svg.logo { width: 36px; height: 36px; }
 .nav__logo { gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: 0; }
+/* the name as the approved proposal wrote it: "Master" in the app's red for text on dark */
+.wordmark-red { color: var(--cm-red-text); }
 .footer__mark .logo { width: 44px; height: 44px; margin-right: 4px; }
 .footer__mark { font-size: clamp(24px, 2.6vw, 36px); white-space: nowrap; }
 .logo--h { width: 48px; height: 48px; border-radius: 12px; margin-bottom: 16px; }

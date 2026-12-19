@@ -13,6 +13,9 @@ const fade = el => { if (el.animate && reduced()) el.animate([{ opacity: 0 }, { 
 try {
   const d = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
   document.querySelectorAll('[data-today]').forEach(el => { el.textContent = d; });
+  // the week chart ends on today, so its letters follow the date above it
+  const bars = document.querySelectorAll('.cm-week > span');
+  bars.forEach((el, i) => { const t = new Date(); t.setDate(t.getDate() - (bars.length - 1 - i)); el.lastChild.textContent = 'SMTWTFS'[t.getDay()]; });
 } catch { /* the written date stays */ }
 
 // a two-way control built as the kit's tabs (system.js selects, motion.js slides the pill): tell `on` which is chosen
