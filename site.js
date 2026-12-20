@@ -72,7 +72,6 @@ function slab(host, back) {
     s.className = z === -25 && back ? 'slab slab--back' : 'slab'; s.setAttribute('aria-hidden', 'true'); s.style.transform = `translateZ(${z}px)`;
     host.prepend(s);
   }
-  for (const k of ['a', 'b']) { const key = document.createElement('span'); key.className = `side-key side-key--${k}`; key.setAttribute('aria-hidden', 'true'); host.prepend(key); }
 }
 // a sideways drag turns an object: `on` gets the drag in degrees. An up-and-down touch still scrolls the page.
 function dragTurn(el, start, on, end, tap) {
