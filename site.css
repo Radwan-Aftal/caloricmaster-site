@@ -179,41 +179,38 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 
 /* ------------------------------------------------------------ the phones are 3D objects
    A body with a thickness (slices between its faces, site.js) and a screen whose parts stand off the glass. At rest
-   every phone faces the visitor square on: its thickness shows because the eye point (perspective-origin) is up
-   and to one side of it, not because it is turned. A drag turns a phone and a mouse pointer makes it lean. */
+   every phone faces the visitor square on: its thickness shows because the eye point (perspective-origin) is
+   straight above its middle, beyond its top edge, so one edge shows evenly along the top. An eye off to one side
+   showed the edge down one side only, and the phone read as turned. A drag turns a phone and a mouse pointer
+   makes it lean. */
+:root { --eye: -605px; --eye-k: -.4321; }       /* the eye's height over the middle, and that over the perspective (1400px) */
 .device, .device__screen { transform-style: preserve-3d; }
 .device__screen { overflow: visible; }
 .device__screen::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(118deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, 0) 36%); }
-/* the eye point is up and to one side (that is what shows the thickness), so from it a part lifted z off the glass
-   slides away from it, by z x 460/1400 across and z x 300/1400 down. Each part is set back by as much: at rest it
-   lies where a flat screen draws it, square in the glass (it slid up to 10px right before). A turn still shows
-   how far each part stands off. */
-.device__screen > * { transform: translate3d(calc(var(--z, 10px) * var(--ex, -.3286)), calc(var(--z, 10px) * -.2143), var(--z, 10px)); }
-.d3--r { --ex: .3286; }
-/* the body's edge shows on the eye's side only: the phone moves half that edge the other way, so the whole
-   phone, edge and all, stands in the middle of its frame */
-.d3__obj, .flip__tilt { translate: 2.8px 0; }
-.d3--r .d3__obj { translate: -2.8px 0; }
+/* seen from that eye, a part lifted z off the glass slides away from it by z x 605/1400. Each part is set back
+   by as much: at rest it lies where a flat screen draws it, square in the glass. A turn still shows how far each
+   part stands off. */
+.device__screen > * { transform: translate3d(0, calc(var(--z, 10px) * var(--eye-k)), var(--z, 10px)); }
 .device__screen > :is(.cm-head, .wm-head, .wm-bar, .cm-label) { --z: 5px; }
 .device__screen > :is(.cm-card, .wm-card, .cm-pair, .cm-log) { --z: 13px; }
 .device__screen > :is(.cm-sum, .wm-set, .wm-next) { --z: 20px; }
 .device__screen > .cm-search { --z: 30px; }
 .device__screen > :is(.cm-tabs, .wm-tabs) { --z: 2px; border-radius: 0 0 32px 32px; transform-style: preserve-3d; }
 .device__screen > .g-bar { --z: 3px; }
-.device__screen > .cm-tabs > .cm-tabs__add { transform: translate3d(calc(10px * var(--ex, -.3286)), -2.14px, 10px); }
+.device__screen > .cm-tabs > .cm-tabs__add { transform: translate3d(0, calc(10px * var(--eye-k)), 10px); }
 .device__screen > :is(.cm-card, .wm-card), .device__screen > .cm-pair > .cm-card { box-shadow: 0 16px 22px -10px rgba(0, 0, 0, .7); }
-.slab { position: absolute; inset: 0; border-radius: 40px; pointer-events: none;
-  background: linear-gradient(100deg, #474747, #191919 20%, #2c2c2c 58%, #0e0e0e); }
-.slab--back { background: linear-gradient(140deg, #232323, #101010 60%, #1b1b1b); box-shadow: inset 0 0 0 1px #343434; }
+.slab { position: absolute; inset: 0; border-radius: 40px; pointer-events: none;   /* lit alike on both sides */
+  background: linear-gradient(90deg, #474747, #1c1c1c 16%, #262626 50%, #1c1c1c 84%, #474747); }
+.slab--back { background: linear-gradient(180deg, #232323, #101010 60%, #1b1b1b); box-shadow: inset 0 0 0 1px #343434; }
 .slab--back::after { content: ""; position: absolute; right: 26px; top: 26px; width: 58px; height: 58px; border-radius: 18px; background: #0a0a0a; box-shadow: inset 0 0 0 1px #2d2d2d; }
 .d3, .flip__scene { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .d3.is-held, .flip__scene.is-held { cursor: grabbing; }
-.d3 { position: relative; flex: none; perspective: 1400px; perspective-origin: calc(50% - 460px) calc(50% - 300px); }
-.d3--r { perspective-origin: calc(50% + 460px) calc(50% - 300px); }
+.d3 { position: relative; flex: none; perspective: 1400px; perspective-origin: 50% calc(50% + var(--eye)); }
 /* the glass is the page's own plane and the body lies behind it (26px), so a phone is drawn at its true size;
    it turns about the middle of its body */
 .d3__obj { position: relative; transform-style: preserve-3d; transform-origin: 50% 50% -13px; will-change: transform; }
+.demo__frame .d3 { margin-top: 5px; }   /* the top edge shows 5px above the body: the whole phone stays centred top to bottom */
 .d3::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -22px; height: 36px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .32), transparent); z-index: -1; pointer-events: none; }
 
 /* the hero's phone: its back is the other app. site.js turns the body by the clock or by the visitor's drag, and
@@ -221,7 +218,7 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 .hero__media.flip { flex-direction: column; justify-content: safe center; gap: 20px; padding: 24px; border: 0; }
 .flip__tabs { flex: none; flex-wrap: nowrap; gap: 0; padding: 4px; border-radius: 99px; background: #0a0a0a; --line: transparent; --line-strong: transparent; }
 .flip__tabs .tab { height: 44px; padding: 0 20px; font-size: 15px; }
-.flip__scene { flex: none; perspective: 1400px; perspective-origin: calc(50% - 460px) calc(50% - 300px); }
+.flip__scene { flex: none; perspective: 1400px; perspective-origin: 50% calc(50% + var(--eye)); }
 .flip__body { position: relative; width: 280px; height: 570px; transform-style: preserve-3d; transform-origin: 50% 50% -13px; will-change: transform; }
 .flip__face { position: absolute; inset: 0; box-shadow: inset 0 0 0 1px #3d3d3d, inset 0 0 0 3px #0b0b0b; }
 .flip[data-face="front"] .flip__face--back, .flip[data-face="back"] .flip__face--front, .flip:not([data-face]) .flip__face--back { visibility: hidden; }
@@ -230,10 +227,10 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 
 /* the windows beside the features and the questions are slabs too: square on, a back plate behind them for their
    thickness, their parts off the panel */
-.mo-pc__visual, .faq__side { perspective: 1400px; perspective-origin: calc(50% - 520px) calc(50% - 320px); }
+.mo-pc__visual, .faq__side { perspective: 1400px; perspective-origin: 50% calc(50% + var(--eye)); }
 .shot { position: relative; transform-style: preserve-3d; }
-.shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, #3c3c3c, #161616 30%, #0c0c0c); transform: translateZ(-16px); pointer-events: none; }
-.shot > * { transform: translate3d(calc(var(--z, 14px) * -.3714), calc(var(--z, 14px) * -.2286), var(--z, 14px)); }   /* set back as the phones' parts are (eye 520px across, 320px up) */
+.shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #3c3c3c, #161616 16%, #161616 84%, #3c3c3c); transform: translateZ(-16px); pointer-events: none; }
+.shot > * { transform: translate3d(0, calc(var(--z, 14px) * var(--eye-k)), var(--z, 14px)); }   /* set back as the phones' parts are */
 .shot--pair > .cm-card, .shot--data > .cm-card { --z: 22px; box-shadow: 0 16px 22px -12px rgba(0, 0, 0, .7); }
 @media (max-width: 1023px) { .hero__media.flip { justify-content: flex-start; } }
 /* reduced motion: the same two states, swapped at once; nothing rolls, fills or pulses */

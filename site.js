@@ -140,10 +140,10 @@ function fitTo(frame, target, extra) {
     }
   }
 
-  // the two demo phones: square on in their frames, one seen from the left and one from the right
+  // the two demo phones: square on in their frames, seen from just above
   document.querySelectorAll('.demo__frame > .device').forEach((dev, i) => {
     const frame = dev.parentElement, box = document.createElement('div'), obj = document.createElement('div');
-    box.className = i % 2 ? 'd3 d3--r' : 'd3'; obj.className = 'd3__obj';
+    box.className = 'd3'; obj.className = 'd3__obj';
     dev.before(box); box.append(obj); obj.append(dev); slab(obj, true);
     let held = 0;
     const put = () => { obj.style.transform = `rotateX(${(-ly.now * 5).toFixed(2)}deg) rotateY(${(lx.now * 9 + turn.now).toFixed(2)}deg)`; };
