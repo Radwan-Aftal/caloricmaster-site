@@ -59,7 +59,7 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 .cm-dot { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--c); color: #121212; font: 700 10px/1 "Archivo", sans-serif; padding-top: 1px; }
 .cm-macro__amt { margin-left: auto; font-variant-numeric: tabular-nums; }
 .cm-macro__left { width: 62px; text-align: right; font-size: 11px; color: var(--cm-muted); font-variant-numeric: tabular-nums; }
-.cm-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 8px 12px 6px; height: 62px; align-items: end; }
+.cm-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 8px 12px 6px; height: 50px; align-items: end; }
 .cm-week > span { display: grid; grid-template-rows: 1fr auto; gap: 4px; height: 100%; justify-items: center; align-items: end; font-size: 11px; color: var(--cm-muted); }
 .cm-week i { width: 100%; height: calc(var(--v) * 100%); border-radius: 4px; background: #4a90e2; opacity: .55; }
 .cm-week .is-today { color: var(--cm-ink); }
@@ -72,16 +72,32 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 .device .cm-pair svg { display: none; }       /* on the phone the docked search pill covers the charts' line: the cards show their figures */
 .cm-ins svg path { vector-effect: non-scaling-stroke; }
 .cm-ins__c { font-size: 12px; color: var(--cm-muted); }
-.cm-search { position: absolute; left: 12px; right: 12px; bottom: 62px; height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 8px;
+.cm-search { position: absolute; left: 12px; right: 12px; bottom: 73px; height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 8px;
   border-radius: 99px; background: #2e2e2e; border: 1px solid #3a3a3a; font-size: 13px; color: var(--cm-muted); box-shadow: 0 8px 16px rgba(0, 0, 0, .5); }
 .cm-search svg { width: 16px; height: 16px; }
 .cm-search span { flex: 1; }
-.cm-tabs, .wm-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; display: grid; align-items: center; justify-items: center;
-  background: #1a1a1a; border-top: 1px solid var(--cm-line); font-size: 11px; color: var(--cm-muted); padding-bottom: 4px; white-space: nowrap; }
-.cm-tabs { grid-template-columns: 1.15fr 1fr 52px .95fr .8fr; padding-inline: 4px; font-size: 10.5px; letter-spacing: -.01em; }
-.cm-tabs .is-on, .wm-tabs .is-on { color: var(--cm-red-text); font-weight: 600; }
-.cm-tabs__add { width: 40px; height: 40px; margin-top: -18px; border-radius: 50%; display: grid; place-items: center; background: var(--cm-fill); color: #fff; box-shadow: 0 0 0 4px #1a1a1a; }
-.cm-tabs__add svg { width: 16px; height: 16px; stroke-width: 2; }
+/* the bottom bars as the apps draw them, at 0.68px a dp (the glass is 264px for the S24's 384dp), over the
+   system's gesture area, which the bar's colour runs under. CaloricMaster (CaloricMasterBottomBar.kt): a 76dp
+   bar, its four tabs along its foot (an icon in a 56 x 30dp pill over its label; the selected tab's pill grey,
+   its icon red, its label white and heavier) and the 56dp add button at its top centre. WorkoutMaster (App.kt):
+   Material's 80dp bar, the selected icon in a 64 x 32dp pill of the accent. */
+.cm-tabs, .wm-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 65px; padding-bottom: 12px; display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); grid-template-rows: 52px; align-items: end;
+  background: #1e1e1e; border-top: 1px solid var(--cm-line); color: var(--cm-muted); white-space: nowrap; }
+.cm-tabs > span:not(.cm-tabs__add), .wm-tabs > span { height: 41px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 9.5px; line-height: 12px; }
+.cm-tabs i, .wm-tabs i { width: 38px; height: 20px; display: grid; place-items: center; border-radius: 10px; }
+.cm-tabs svg, .wm-tabs svg { width: 15px; height: 15px; fill: currentColor; stroke: none; }
+.cm-tabs .is-on { color: var(--cm-ink); font-weight: 600; }
+.cm-tabs .is-on i { background: #2e2e2e; color: var(--cm-red-text); }
+.cm-tabs__add { align-self: start; justify-self: center; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--cm-fill); color: #fff; box-shadow: 0 3px 6px rgba(0, 0, 0, .45); }
+.cm-tabs__add svg { width: 17px; height: 17px; }
+.wm-tabs { height: 67px; grid-template-rows: 54px; background: #111; border-top-color: #2c2c2c; }
+.wm-tabs > span { height: 54px; gap: 3px; }
+.wm-tabs i { width: 44px; height: 22px; border-radius: 11px; }
+.wm-tabs .is-on { color: var(--cm-red-text); }
+.wm-tabs .is-on i { background: var(--cm-fill); color: #fff; }
+/* the gesture bar the phone draws over the foot of every screen (the S24 uses gestures, its hint shown) */
+.g-bar { position: absolute; left: 50%; bottom: 5px; width: 72px; height: 3px; margin-left: -36px; border-radius: 2px; background: #d6d6d6; pointer-events: none; }
 /* the food log shows the newest four entries: the screen has room for four whole rows */
 .cm-log { padding: 0 4px; height: 176px; overflow: hidden; display: grid; grid-auto-rows: 44px; align-content: start; }
 .cm-log li { display: grid; grid-template-columns: 1fr auto; align-content: center; column-gap: 8px; border-bottom: 1px solid var(--cm-line); font-size: 13px; }
@@ -124,7 +140,6 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 .wm-ex__n { font-size: 14px; font-weight: 700; }
 .wm-ex__l { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .wm-ex__s { grid-column: 1 / -1; font-size: 11px; color: var(--cm-muted); }
-.wm-tabs { grid-template-columns: repeat(4, 1fr); background: #0a0a0a; border-top-color: #2c2c2c; }
 .wm-bar { display: flex; align-items: center; gap: 8px; padding: 0 4px; height: 28px; font-size: 14px; font-weight: 700; }
 .wm-bar svg { width: 16px; height: 16px; }
 .wm-bar__fin { margin-left: auto; color: var(--cm-red-text); font-weight: 500; font-size: 13px; }
@@ -170,13 +185,23 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 .device__screen { overflow: visible; }
 .device__screen::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(118deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, 0) 36%); }
-.device__screen > * { transform: translateZ(var(--z, 10px)); }
+/* the eye point is up and to one side (that is what shows the thickness), so from it a part lifted z off the glass
+   slides away from it, by z x 460/1400 across and z x 300/1400 down. Each part is set back by as much: at rest it
+   lies where a flat screen draws it, square in the glass (it slid up to 10px right before). A turn still shows
+   how far each part stands off. */
+.device__screen > * { transform: translate3d(calc(var(--z, 10px) * var(--ex, -.3286)), calc(var(--z, 10px) * -.2143), var(--z, 10px)); }
+.d3--r { --ex: .3286; }
+/* the body's edge shows on the eye's side only: the phone moves half that edge the other way, so the whole
+   phone, edge and all, stands in the middle of its frame */
+.d3__obj, .flip__tilt { translate: 2.8px 0; }
+.d3--r .d3__obj { translate: -2.8px 0; }
 .device__screen > :is(.cm-head, .wm-head, .wm-bar, .cm-label) { --z: 5px; }
 .device__screen > :is(.cm-card, .wm-card, .cm-pair, .cm-log) { --z: 13px; }
 .device__screen > :is(.cm-sum, .wm-set, .wm-next) { --z: 20px; }
 .device__screen > .cm-search { --z: 30px; }
 .device__screen > :is(.cm-tabs, .wm-tabs) { --z: 2px; border-radius: 0 0 32px 32px; transform-style: preserve-3d; }
-.device__screen > .cm-tabs > .cm-tabs__add { transform: translateZ(22px); }
+.device__screen > .g-bar { --z: 3px; }
+.device__screen > .cm-tabs > .cm-tabs__add { transform: translate3d(calc(10px * var(--ex, -.3286)), -2.14px, 10px); }
 .device__screen > :is(.cm-card, .wm-card), .device__screen > .cm-pair > .cm-card { box-shadow: 0 16px 22px -10px rgba(0, 0, 0, .7); }
 .slab { position: absolute; inset: 0; border-radius: 40px; pointer-events: none;
   background: linear-gradient(100deg, #474747, #191919 20%, #2c2c2c 58%, #0e0e0e); }
@@ -208,8 +233,8 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 .mo-pc__visual, .faq__side { perspective: 1400px; perspective-origin: calc(50% - 520px) calc(50% - 320px); }
 .shot { position: relative; transform-style: preserve-3d; }
 .shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, #3c3c3c, #161616 30%, #0c0c0c); transform: translateZ(-16px); pointer-events: none; }
-.shot > * { transform: translateZ(14px); }
-.shot--pair > .cm-card, .shot--data > .cm-card { transform: translateZ(22px); box-shadow: 0 16px 22px -12px rgba(0, 0, 0, .7); }
+.shot > * { transform: translate3d(calc(var(--z, 14px) * -.3714), calc(var(--z, 14px) * -.2286), var(--z, 14px)); }   /* set back as the phones' parts are (eye 520px across, 320px up) */
+.shot--pair > .cm-card, .shot--data > .cm-card { --z: 22px; box-shadow: 0 16px 22px -12px rgba(0, 0, 0, .7); }
 @media (max-width: 1023px) { .hero__media.flip { justify-content: flex-start; } }
 /* reduced motion: the same two states, swapped at once; nothing rolls, fills or pulses */
 /* a short desktop screen (a laptop at 1366x650): smaller hero words, so both buttons stay on the first screen */
@@ -231,7 +256,8 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
    travels, rolls or pulses. The kit's blanket rule sets every duration to nothing, hence the !important. */
 @keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .flip[data-side="front"] .flip__scene .flip__face--front, .flip[data-side="back"] .flip__scene .flip__face--back { animation: fade-in 260ms ease both !important; animation-duration: 260ms !important; }
+  /* the screen's parts fade, not the face: an opacity on the face (held there by a fill) drew the whole screen flat */
+  .flip[data-side="front"] .flip__face--front .device__screen > *, .flip[data-side="back"] .flip__face--back .device__screen > * { animation: fade-in 260ms ease backwards !important; animation-duration: 260ms !important; }
   .cm .cm-sum .cm-bar > i, .cm .cm-sum .cm-bar > b { transition: transform 260ms ease !important; transition-duration: 260ms !important; }
   .cm .cm-log li.is-new, .wm .wm-done li.is-new { animation: fade-in 260ms ease both !important; animation-duration: 260ms !important; }
   .wm-rest[data-state="over"] .wm-ring { animation: none; }
@@ -240,7 +266,7 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 /* ------------------------------------------------------------ the demos' frames and controls
    The words, then the stage: the controls and the frame that holds the phone. From 640px the frame stands beside
    both, as tall as the screen leaves; on a phone the controls sit over the phone, so a tap and its result share a
-   screen, and the frame takes what the screen leaves, the phone running out under its foot. */
+   screen, and the phone stands whole in a red band. */
 .demo { row-gap: var(--s-6); }
 .demo__copy .section-head p + p { margin-top: var(--s-3); color: var(--ink); }
 .demo__label { color: var(--muted); margin-bottom: var(--s-3); }
@@ -284,18 +310,15 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 @media (max-width: 639px) {
   .wrap.demo { display: flex; flex-direction: column; row-gap: var(--s-5); }
   main > .section .demo__copy .section-head { margin-bottom: 0; }   /* over layout.css's main > .section .section-head */
-  /* the section grows with what it holds: the frame is tall enough for the part of the screen a press changes */
+  /* the section grows with what it holds: each phone is shown whole, bar and gesture bar included, with 24px of
+     red above and below it (cut at 420px, CaloricMaster's had no foot at all) */
   .demo > .demo__copy, .demo__stage { flex: none; }
   .demo__stage { row-gap: var(--s-4); }
-  .demo__stage > .demo__frame { flex: none; height: 420px; align-items: flex-start; padding: 24px 0 0; margin-inline: calc(var(--gut) * -1); }
+  .demo__stage > .demo__frame { flex: none; height: auto; min-height: 0; align-items: center; padding: 24px 0; margin-inline: calc(var(--gut) * -1); }
   .demo__frame .d3 { zoom: .88; }
   .demo__btns { max-width: none; }
   .demo__btns--set { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-4); }
   .demo__reset { margin-top: var(--s-2); }
-  #caloricmaster .demo__frame .cm-tabs { display: none; }        /* under the frame's foot here */
-  /* WorkoutMaster shows the whole phone, 24px of red above and below it */
-  #workoutmaster .demo__stage { flex: 1 1 auto; }
-  #workoutmaster .demo__stage > .demo__frame { flex: 1 1 auto; height: auto; min-height: 0; align-items: safe center; padding: 24px 0; }
   .demo__copy .section-head p + p { margin-top: var(--s-5); }
 }
 
@@ -415,7 +438,7 @@ html[data-buttons="pill"] .ground-brand .btn--secondary:hover { background: rgb(
 /* each demo phone on a red disc; the feature windows in a red light */
 .demo__frame.frame { background: radial-gradient(circle closest-side at 50% 50%, #c8323b 99.4%, rgb(192 39 45 / 0) 100%); }
 /* a phone's screen is too narrow for a disc to show beside the phone: there each demo phone stands in a red band
-   that crosses the screen, its top 24px inside (CaloricMaster's is cut at the band's foot) */
+   that crosses the screen, 24px of it above and below the phone */
 @media (max-width: 639px) {
   .demo__frame.frame { background: #c8323b; }
 }
