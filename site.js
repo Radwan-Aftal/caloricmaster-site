@@ -46,7 +46,8 @@ function twoWay(list, on) {
    visitor square on (site.css). A drag turns it
    and a mouse pointer makes it lean; in the hero a turn past the phone's edge shows the other app on its back. */
 const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-const narrow = matchMedia('(max-width: 639px)');
+const narrow = matchMedia('(max-width: 639px)');     // a phone: the stylesheet sizes the drawn phones
+const between = matchMedia('(min-width: 640px) and (max-width: 1023px)');   // the sections grow to hold a whole phone
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 // a number that eases to its target by the clock, and can be taken hold of mid-way
 function follow(apply, tau = 150) {
@@ -87,15 +88,18 @@ function lean(frame, x, y) {
   frame.addEventListener('pointermove', e => { const r = frame.getBoundingClientRect(); x.to((e.clientX - r.left) / r.width * 2 - 1); y.to((e.clientY - r.top) / r.height * 2 - 1); });
   frame.addEventListener('pointerleave', () => { x.to(0); y.to(0); });
 }
-// a phone is drawn whole, as large as its frame allows: a short screen gets a smaller phone, not a cut one
+// a phone is drawn whole, as large as its frame allows: a short screen gets a smaller phone, not a cut one.
+// Between a phone and a desktop the frame grows with the phone, so the frame's width sets it instead,
+// leaving its padding of red on either side.
 function fitTo(frame, target, extra) {
   const size = () => {
     if (narrow.matches) { target.style.zoom = ''; return; }
     const cs = getComputedStyle(frame);
+    if (between.matches) { target.style.zoom = clamp((frame.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / 280, 0.5, 1).toFixed(3); return; }
     target.style.zoom = clamp((frame.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - extra()) / 570, 0.5, 1).toFixed(3);
   };
   if ('ResizeObserver' in window) new ResizeObserver(size).observe(frame);
-  narrow.addEventListener('change', size); size();
+  narrow.addEventListener('change', size); between.addEventListener('change', size); size();
 }
 
 {

@@ -249,6 +249,13 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 .demo__btns > .btn { width: 100%; justify-content: center; touch-action: manipulation; }
 .demo__btns--set { margin-top: var(--s-4); }
 .demo__btns--set > .btn--primary { grid-column: 1 / -1; }
+/* the food buttons: two columns, equal where there is room and never narrower than their words; where the
+   controls are too narrow for both columns (under 336px), one. A label never runs past its button's edge
+   (it did between 640 and 740px, and on phones). */
+.demo__ctl { container-type: inline-size; }
+.demo__btns:not(.demo__btns--set) { grid-template-columns: repeat(2, minmax(max-content, 1fr)); }
+.demo__btns:not(.demo__btns--set) > .btn { padding-inline: 20px; }
+@container (max-width: 335px) { .demo__btns:not(.demo__btns--set) { grid-template-columns: minmax(0, 1fr); } }
 .demo__frame { padding: 24px; }
 @media (min-width: 640px) {
   .demo { grid-template-rows: auto minmax(0, 1fr); }
@@ -276,16 +283,13 @@ html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab
 }
 @media (max-width: 639px) {
   .wrap.demo { display: flex; flex-direction: column; row-gap: var(--s-5); }
-  .demo__copy .section-head { margin-bottom: 0; }
+  main > .section .demo__copy .section-head { margin-bottom: 0; }   /* over layout.css's main > .section .section-head */
   /* the section grows with what it holds: the frame is tall enough for the part of the screen a press changes */
   .demo > .demo__copy, .demo__stage { flex: none; }
   .demo__stage { row-gap: var(--s-4); }
   .demo__stage > .demo__frame { flex: none; height: 420px; align-items: flex-start; padding: 24px 0 0; margin-inline: calc(var(--gut) * -1); }
   .demo__frame .d3 { zoom: .88; }
   .demo__btns { max-width: none; }
-  /* the food buttons take the width their words need, two to a row, so the longest never runs into its edge */
-  .demo__btns:not(.demo__btns--set) { display: flex; flex-wrap: wrap; }
-  .demo__btns:not(.demo__btns--set) > .btn { flex: 1 1 auto; width: auto; padding-inline: 20px; }
   .demo__btns--set { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-4); }
   .demo__reset { margin-top: var(--s-2); }
   #caloricmaster .demo__frame .cm-tabs { display: none; }        /* under the frame's foot here */
@@ -503,11 +507,33 @@ html { color-scheme: dark; scrollbar-color: #5a5a5a #0a0a0a; }
 
 /* phones, where most visitors are: every section is as tall as what it holds and opens and closes on the
    same space. The kit's whole-screen sections (and the features' two screens) left 140-250px of empty
-   ground under most sections and spread the feature steps apart. Desktop and tablet keep their screens. */
+   ground under most sections and spread the feature steps apart. */
 @media (max-width: 639px) {
   main > :is(section, .section):not(.hero, .section--hero) { min-height: 0; padding-top: 64px; padding-bottom: 64px; }
   footer.closing { min-height: 0; padding-top: 64px; }
   main > #features[data-moment]:not(.is-live) { height: auto; min-height: 0; }
   #features:not(.is-live) .mo-pc__steps { grid-auto-rows: auto; }
   #features:not(.is-live) .mo-pc__visual.mo-pc__visual--lit { height: auto; }
+}
+
+/* between a phone and a desktop (a tablet, a phone held sideways, a narrow window): nothing takes its size from
+   the screen's height. Sized that way, the hero ran over the next section and the feature texts printed over each
+   other on a phone held sideways, and the demo phones were cut to the screen. Every section is as tall as what it
+   holds, with the same space above and below; the demo phones and the hero phone are shown whole. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > :is(.hero, .section--hero) { height: auto; min-height: 0; }
+  :is(.hero, .section--hero) > .wrap { height: auto; }
+  .hero-split > .hero-visual { flex: none; min-height: 0; }
+  .hero--split .hero__media.flip { flex: none; height: auto; padding: 20px 16px 44px; }
+  main > :is(section, .section):not(.hero, .section--hero) { min-height: 0; padding-top: 80px; padding-bottom: 80px; }
+  footer.closing { min-height: 0; padding-top: 80px; }
+  main > #features[data-moment]:not(.is-live) { height: auto; min-height: 0; }
+  #features:not(.is-live) .mo-pc__steps { grid-auto-rows: auto; }
+  #features:not(.is-live) .mo-pc__visual.mo-pc__visual--lit { height: auto; }
+  main > .section .demo__copy .section-head { margin-bottom: 0; }   /* over layout.css's main > .section .section-head */
+  .demo { row-gap: var(--s-5); }
+  /* each demo phone on a red panel with 24px of red around it (a disc this narrow showed only as slivers);
+     site.js sizes the phone to the panel's width */
+  .demo__frame { height: auto; position: static; align-self: start; padding: 24px; }
+  .demo__frame.frame { background: #c8323b; border-radius: var(--r-lg); }
 }
